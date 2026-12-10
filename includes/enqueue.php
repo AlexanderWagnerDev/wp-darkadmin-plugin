@@ -428,7 +428,7 @@ add_action(
 			wp_add_inline_style( 'darkadmin-darkmode', $custom );
 		}
 
-		if ( get_option( 'darkadmin_auto_darken', false ) ) {
+		if ( darkadmin_sanitize_bool( get_option( 'darkadmin_auto_darken', false ) ) ) {
 			wp_enqueue_script(
 				'darkadmin-auto-darken',
 				DARKADMIN_URL . 'assets/js/auto-darken.js',

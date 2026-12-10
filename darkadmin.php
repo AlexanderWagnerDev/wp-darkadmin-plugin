@@ -170,7 +170,7 @@ add_action(
 		}
 		delete_transient( $notice_key );
 
-		$enabled = (bool) get_option( 'darkadmin_dark_mode_enabled', false );
+		$enabled = darkadmin_sanitize_bool( get_option( 'darkadmin_dark_mode_enabled', false ) );
 		$msg     = $enabled
 			? __( '✓ Dark Mode is active. Settings have been saved.', 'darkadmin-dark-mode-for-adminpanel' )
 			: __( '✓ Settings saved. Dark Mode is disabled.', 'darkadmin-dark-mode-for-adminpanel' );
