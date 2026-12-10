@@ -20,8 +20,8 @@ function darkadmin_settings_page(): void {
 	}
 
 	// Options can be written outside the Settings API; reads below tolerate unexpected types.
-	$enabled          = (bool) get_option( 'darkadmin_dark_mode_enabled', false );
-	$auto_darken      = (bool) get_option( 'darkadmin_auto_darken', false );
+	$enabled          = darkadmin_sanitize_bool( get_option( 'darkadmin_dark_mode_enabled', false ) );
+	$auto_darken      = darkadmin_sanitize_bool( get_option( 'darkadmin_auto_darken', false ) );
 	$block_editor     = darkadmin_sanitize_bool( get_option( 'darkadmin_block_editor', false ) );
 	$block_editor_ok  = darkadminIsBlockEditorSupported();
 	$block_editor_th  = darkadminIsBlockEditorThemeDarkened();

@@ -533,6 +533,50 @@ class DarkAdminTest extends WP_UnitTestCase {
         $this->assertTrue( darkadmin_is_dark_mode_active() );
     }
 
+    /**
+     * Out-of-band writers (WP-CLI, importers) can store the string "false",
+     * which PHP treats as truthy. Every other boolean read path runs the value
+     * through darkadmin_sanitize_bool(), so the master switch must too.
+     */
+    public function test_dark_mode_inactive_for_non_boolean_falsy_stored_value(): void {
+        update_option( 'darkadmin_dark_mode_enabled', 'false' );
+        wp_set_current_user( $this->factory->user->create( [ 'role' => 'administrator' ] ) );
+
+        $this->assertFalse( darkadmin_is_dark_mode_active() );
+    }
+
+    public function test_auto_darken_script_not_enqueued_for_non_boolean_falsy_value(): void {
+        $previous_pagenow = $GLOBALS['pagenow'] ?? null;
+        $previous_screen  = get_current_screen();
+
+        try {
+            wp_set_current_user( $this->factory->user->create( [ 'role' => 'administrator' ] ) );
+            update_option( 'darkadmin_dark_mode_enabled', true );
+            update_option( 'darkadmin_auto_darken', 'false' );
+
+            $GLOBALS['pagenow'] = 'index.php';
+            set_current_screen( 'dashboard' );
+
+            do_action( 'admin_enqueue_scripts', 'index.php' );
+
+            $this->assertFalse( wp_script_is( 'darkadmin-auto-darken', 'enqueued' ) );
+        } finally {
+            wp_dequeue_script( 'darkadmin-auto-darken' );
+            wp_scripts()->remove( 'darkadmin-auto-darken' );
+            wp_dequeue_style( 'darkadmin-darkmode' );
+            wp_styles()->remove( 'darkadmin-darkmode' );
+            delete_option( 'darkadmin_dark_mode_enabled' );
+            delete_option( 'darkadmin_auto_darken' );
+
+            if ( null === $previous_pagenow ) {
+                unset( $GLOBALS['pagenow'] );
+            } else {
+                $GLOBALS['pagenow'] = $previous_pagenow;
+            }
+            $GLOBALS['current_screen'] = $previous_screen;
+        }
+    }
+
     public function test_selectable_users_exclude_users_with_manage_options(): void {
         if ( ! get_role( 'darkadmin_manage_options_probe' ) ) {
             add_role(

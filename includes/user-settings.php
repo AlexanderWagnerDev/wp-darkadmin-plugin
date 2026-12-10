@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return bool
  */
 function darkadmin_is_dark_mode_active(): bool {
-	if ( ! get_option( 'darkadmin_dark_mode_enabled', false ) ) {
+	if ( ! darkadmin_sanitize_bool( get_option( 'darkadmin_dark_mode_enabled', false ) ) ) {
 		return false;
 	}
 
