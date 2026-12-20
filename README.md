@@ -24,7 +24,7 @@ customization and Auto Dark Mode support.
 - Preset Themes: Modern (WP 7.0, default) and Classic (WP 6.x) color palettes
 - **Plugins**: optional dedicated dark styles for Yoast SEO, Wordfence, UpdraftPlus, WP-Optimize,
   Contact Form 7, Complianz, Newsletter, Duplicator, Spectra, WPBakery Page Builder, Elementor,
-  Polylang, Fluent Forms, JetEngine, WP Rocket, and WordPress AI & Connectors
+  Polylang, Fluent Forms, JetEngine, WP Rocket, Site Kit by Google, and WordPress AI & Connectors
 - Per-user Dark Mode access control (Include / Exclude) with empty-state UI when no non-admin users
   exist
 - Excluded Pages: specify admin pages where dark mode should not be applied
@@ -146,6 +146,7 @@ customization and Auto Dark Mode support.
   email bodies
 - Dark styles for **JetEngine** screens and the Crocoblock dashboard
 - Dark styles for **Settings > WP Rocket**
+- Dark styles for **Site Kit by Google** (dashboard, settings, features, setup and splash screens)
 
 ### Fixed
 
@@ -546,7 +547,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Preset-Themes: Modern (WP 7.0, Standard) und Classic (WP 6.x) Farbpaletten
 - **Plugins**: optionale Dark-Mode-Stile für Yoast SEO, Wordfence, UpdraftPlus, WP-Optimize, Contact
   Form 7, Complianz, Newsletter, Duplicator, Spectra, WPBakery Page Builder, Elementor, Polylang,
-  Fluent Forms, JetEngine, WP Rocket und WordPress AI & Connectors
+  Fluent Forms, JetEngine, WP Rocket, Site Kit by Google und WordPress AI & Connectors
 - Benutzerspezifische Dark-Mode-Zugriffskontrolle (Einschließen / Ausschließen) mit Empty-State-UI
   wenn keine Nicht-Admin-Benutzer vorhanden sind
 - Ausgeschlossene Seiten: Admin-Seiten angeben, auf denen Dark Mode nicht angewendet werden soll
@@ -614,6 +615,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
   für Bestätigungen und E-Mails
 - Dark-Mode-Stile für die **JetEngine**-Seiten und das Crocoblock-Dashboard
 - Dark-Mode-Stile für **Einstellungen > WP Rocket**
+- Dark-Mode-Stile für **Site Kit by Google** (Dashboard, Einstellungen, Funktionen, Einrichtung und Startseite)
 
 ### Behoben
 

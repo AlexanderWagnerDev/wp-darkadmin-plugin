@@ -8,7 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Dark styles for Site Kit by Google: dashboard, settings, features ("Add Features"), setup and
+  splash screens. They load only on Site Kit screens.
+
 ### Fixed
+
+- Wordfence: option titles, descriptions, the "Off" segment of switches, select values and
+  checkboxes were dark on dark, for example in Firewall > Brute Force Protection. The scan stage
+  bar, scan results, Wordfence Care row, activity log, Security News widget and the Login Security
+  pages (tabs, buttons, links, notices) were light or hard to read. The Wordfence and Login Security
+  light surfaces, borders and dark text are now mapped to the DarkAdmin colors.
 
 - The WordPress AI plugin 1.6 screens Workspace (`admin.php?page=ai-workspace`), Tools > Abilities
   Explorer and Tools > MCP Access were light. They now load the WPDS and WordPress AI dark styles,

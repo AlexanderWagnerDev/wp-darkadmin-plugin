@@ -151,6 +151,14 @@ function darkadmin_plugin_registry(): array {
 				return defined( 'WP_ROCKET_VERSION' );
 			}
 		),
+		'site-kit'       => $entry(
+			'Site Kit by Google',
+			__( 'Dashboard, settings, features, setup and splash screens.', 'darkadmin-dark-mode-for-adminpanel' ),
+			'site-kit.css',
+			static function (): bool {
+				return defined( 'GOOGLESITEKIT_VERSION' );
+			}
+		),
 		'wordpress-ai'   => array(
 			'label'        => __( 'WordPress AI & Connectors', 'darkadmin-dark-mode-for-adminpanel' ),
 			'description'  => __( 'Connectors, AI settings, connector approvals and request logs.', 'darkadmin-dark-mode-for-adminpanel' ),
@@ -398,6 +406,9 @@ function darkadmin_enqueue_plugin_styles(): void {
 		if ( 'wordpress-ai' === $slug ) {
 			continue;
 		}
+		if ( 'site-kit' === $slug && ! darkadmin_is_site_kit_admin_screen() ) {
+			continue;
+		}
 		if ( ! darkadmin_plugin_styles_enabled( $slug ) ) {
 			continue;
 		}
@@ -414,6 +425,20 @@ function darkadmin_enqueue_plugin_styles(): void {
 			DARKADMIN_VERSION
 		);
 	}
+}
+
+/**
+ * Whether the current admin screen belongs to Site Kit by Google.
+ *
+ * @return bool
+ */
+function darkadmin_is_site_kit_admin_screen(): bool {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen instanceof WP_Screen ) {
+		return false;
+	}
+
+	return false !== strpos( $screen->id, 'googlesitekit' );
 }
 
 /**

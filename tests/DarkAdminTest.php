@@ -846,8 +846,21 @@ class DarkAdminTest extends WP_UnitTestCase {
     // Plugin styles
     // -------------------------------------------------------------------------
 
-    public function test_plugin_registry_has_sixteen_entries(): void {
-        $this->assertCount( 16, darkadmin_plugin_registry() );
+    public function test_plugin_registry_has_seventeen_entries(): void {
+        $this->assertCount( 17, darkadmin_plugin_registry() );
+    }
+
+    public function test_site_kit_styles_follow_site_kit_version_constant(): void {
+        $this->assertSame( defined( 'GOOGLESITEKIT_VERSION' ), darkadmin_plugin_is_installed( 'site-kit' ) );
+        $this->assertSame( 'site-kit.css', darkadmin_plugin_registry()['site-kit']['css'] );
+    }
+
+    public function test_site_kit_screen_detection(): void {
+        set_current_screen( 'dashboard' );
+        $this->assertFalse( darkadmin_is_site_kit_admin_screen() );
+        set_current_screen( 'toplevel_page_googlesitekit-dashboard' );
+        $this->assertTrue( darkadmin_is_site_kit_admin_screen() );
+        set_current_screen( 'front' );
     }
 
     public function test_every_plugin_registry_stylesheet_exists(): void {
