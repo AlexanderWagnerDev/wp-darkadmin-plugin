@@ -4,7 +4,10 @@
  * Covers:
  *  - wp-admin/options-connectors.php
  *  - wp-admin/options-general.php?page=ai-wp-admin
+ *  - wp-admin/admin.php?page=ai-workspace
+ *  - wp-admin/tools.php?page=ai-abilities-explorer
  *  - wp-admin/tools.php?page=ai-connector-approval
+ *  - wp-admin/tools.php?page=ai-mcp-access
  *  - wp-admin/tools.php?page=ai-request-logs
  *
  * Generic Boot/WPDS layout and token remapping lives in assets/css/darkadmin-wpds.css.
@@ -172,4 +175,149 @@ body.settings_page_ai-wp-admin .ai-feature-badge {
   background: color-mix(in srgb, var(--adm-warning) 16%, var(--adm-surface-1)) !important;
   border-color: color-mix(in srgb, var(--adm-warning) 55%, var(--adm-border)) !important;
   color: var(--adm-warning) !important;
+}
+
+/* Page header icon (flask): its paths are filled black in the AI plugin markup.
+   This stylesheet only loads on WordPress AI screens, so the generic prefix is safe. */
+body.wp-admin .wpai-icon,
+body.wp-admin .wpai-icon path {
+  fill: currentColor !important;
+}
+
+/* AI Workspace — links inside the "no connector" notice. */
+body.toplevel_page_ai-workspace .ai-workspace a {
+  color: var(--adm-link) !important;
+}
+
+body.toplevel_page_ai-workspace .ai-workspace a:hover {
+  color: var(--adm-link-hover) !important;
+}
+
+/* Abilities Explorer — overrides for hardcoded light colors in the AI plugin SCSS. */
+body.tools_page_ai-abilities-explorer .ability-explorer-wrap .ai-abilities-explorer__page {
+  background-color: var(--adm-bg) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ability-stat-card,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__section {
+  background: var(--adm-surface-1) !important;
+  border-color: var(--adm-border) !important;
+  box-shadow: none !important;
+}
+
+body.tools_page_ai-abilities-explorer .ability-stat-number {
+  color: var(--adm-link) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ability-stat-label,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__section h3,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__detail-table th {
+  color: var(--adm-text) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__section h3 {
+  border-bottom-color: var(--adm-border) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ability-explorer-wrap .description,
+body.tools_page_ai-abilities-explorer .ability-explorer-wrap .ability-surface-removed,
+body.tools_page_ai-abilities-explorer .ability-explorer-wrap .ability-surface-details > summary,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions button.components-button.is-link[aria-disabled="true"],
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__slug {
+  color: var(--adm-text-muted) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ability-provider,
+body.tools_page_ai-abilities-explorer .ability-provider-plugin,
+body.tools_page_ai-abilities-explorer .ability-provider-theme,
+body.tools_page_ai-abilities-explorer .ability-explorer-wrap .ability-surface-badge,
+body.tools_page_ai-abilities-explorer .ability-explorer-wrap .ability-surface-badge.ability-surface-removed {
+  background: var(--adm-surface-2) !important;
+  border-color: var(--adm-border) !important;
+  color: var(--adm-text) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ability-provider-core {
+  background: color-mix(in srgb, var(--adm-primary) 18%, var(--adm-surface-1)) !important;
+  border-color: color-mix(in srgb, var(--adm-primary) 45%, var(--adm-border)) !important;
+  color: var(--adm-link) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ability-explorer-wrap .ability-surface-used {
+  color: var(--adm-success) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ability-explorer-wrap .ability-surface-badge.ability-surface-used {
+  background: color-mix(in srgb, var(--adm-success) 18%, var(--adm-surface-1)) !important;
+  color: var(--adm-success) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions a,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions button.components-button.is-link {
+  color: var(--adm-link) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions a:hover,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions button.components-button.is-link:hover {
+  color: var(--adm-link-hover) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__json-copy.components-button {
+  background: var(--adm-surface-2) !important;
+  color: var(--adm-text) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__json-display,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__result-body pre {
+  background: var(--adm-surface-2) !important;
+  border-color: var(--adm-border) !important;
+  color: var(--adm-text) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__input {
+  background: var(--adm-surface-2) !important;
+  border-color: var(--adm-border) !important;
+  color: var(--adm-text) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__input:focus {
+  border-color: var(--adm-border-focus) !important;
+  box-shadow: 0 0 0 1px var(--adm-border-focus) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__input.is-json-valid,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__result-body.is-success {
+  border-color: var(--adm-success) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__input.is-json-invalid,
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__result-body.is-error {
+  border-color: var(--adm-danger) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__validation.is-success {
+  background: color-mix(in srgb, var(--adm-success) 14%, var(--adm-surface-1)) !important;
+  border-color: var(--adm-success) !important;
+  color: var(--adm-success) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__validation.is-error {
+  background: color-mix(in srgb, var(--adm-danger) 14%, var(--adm-surface-1)) !important;
+  border-color: var(--adm-danger) !important;
+  color: var(--adm-danger) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__result-body.is-success h4 {
+  color: var(--adm-success) !important;
+}
+
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__result-body.is-error h4 {
+  color: var(--adm-danger) !important;
+}
+
+/* MCP Access — DataViews wrapper with a hardcoded white background. */
+body.tools_page_ai-mcp-access .ai-mcp-access__dataviews-wrap {
+  background: var(--adm-surface-1) !important;
+  border-color: var(--adm-border) !important;
 }

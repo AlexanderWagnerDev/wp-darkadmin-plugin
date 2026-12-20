@@ -172,7 +172,10 @@ function darkadmin_wordpress_ai_screen_ids(): array {
 	return array(
 		'options-connectors',
 		'settings_page_ai-wp-admin',
+		'toplevel_page_ai-workspace',
+		'tools_page_ai-abilities-explorer',
 		'tools_page_ai-connector-approval',
+		'tools_page_ai-mcp-access',
 		'tools_page_ai-request-logs',
 	);
 }

@@ -947,7 +947,10 @@ class DarkAdminTest extends WP_UnitTestCase {
         $ids = darkadmin_wordpress_ai_screen_ids();
         $this->assertContains( 'options-connectors', $ids );
         $this->assertContains( 'settings_page_ai-wp-admin', $ids );
+        $this->assertContains( 'toplevel_page_ai-workspace', $ids );
+        $this->assertContains( 'tools_page_ai-abilities-explorer', $ids );
         $this->assertContains( 'tools_page_ai-connector-approval', $ids );
+        $this->assertContains( 'tools_page_ai-mcp-access', $ids );
         $this->assertContains( 'tools_page_ai-request-logs', $ids );
     }
 

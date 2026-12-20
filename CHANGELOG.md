@@ -10,6 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- The WordPress AI plugin 1.6 screens Workspace (`admin.php?page=ai-workspace`), Tools > Abilities
+  Explorer and Tools > MCP Access were light. They now load the WPDS and WordPress AI dark styles,
+  including the stat cards, provider badges, JSON panels and the DataViews wrappers.
+- The flask icon in the WordPress AI page headers was black on the dark header.
 - WordPress 7.2 draws the core admin menu icons as inline SVG instead of a Dashicons `::before`
   glyph. The hovered, open and current menu icons now follow the "Text on Primary" color again;
   before, they stayed white when that color was customized.
