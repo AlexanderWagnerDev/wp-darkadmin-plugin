@@ -632,14 +632,7 @@ body:is([class*="page_Wordfence"], [class*="page_WFLS"]) {
   .wf-switch>li.wf-disabled{background-color:var(--adm-surface-2)}
   .wrap.wordfence p, .wrap.wordfence td, .wrap.wordfence li{color:var(--adm-text)}
   .wrap.wordfence h1, .wrap.wordfence h2, .wrap.wordfence h3, .wrap.wordfence h4, .wrap.wordfence h5, .wrap.wordfence h6{color:var(--adm-text)}
-  .wfTabsContainer{background-color:var(--adm-surface-1);border-color:var(--adm-border)}
-  #wfTabs a{background-color:var(--adm-surface-2);border-color:var(--adm-border)}
-  #wfTabs a.selected{color:var(--adm-text-muted);background-color:var(--adm-surface-1);border-bottom-color:var(--adm-border)}
-  h3.wfConfigHeading{color:var(--adm-text-muted)}
-  .wfTipText{color:var(--adm-text-muted)}
   #wordfenceWorking{color:var(--adm-text-muted)}
-  .paidInnerMsg{color:var(--adm-text)}
-  .wfOnOffSwitch-inner:after{background-color:var(--adm-surface-2) !important}
   .wf-striped-table th{border-left-color:var(--adm-border)}
   .wf-striped-table thead th, .wf-striped-table thead td, .wf-striped-table tfoot th, .wf-striped-table tfoot td, .wf-striped-table tbody.thead th, .wf-striped-table tbody.thead td{color:var(--adm-text-muted);background-color:var(--adm-surface-2)}
   .wf-striped-table tbody tr.even td, .wf-striped-table tbody tr:nth-child(2n) td{background-color:var(--adm-surface-1)}
@@ -661,8 +654,6 @@ body:is([class*="page_Wordfence"], [class*="page_WFLS"]) {
   .wf-page-tabs .wf-tab.wf-active, .wf-page-tabs .wf-tab:hover, .wf-page-fixed-tabs .wf-tab.wf-active, .wf-page-fixed-tabs .wf-tab:hover{background-color:var(--adm-surface-2);border-bottom-color:var(--adm-border)}
   .wf-section-title>h1, .wf-section-title>h2, .wf-section-title>h3, .wf-section-title>h4, .wf-section-title>h5, .wf-section-title>h6{color:var(--adm-text) !important}
   .wf-status-circular .wf-status-overlay-text{color:var(--adm-text-muted)}
-  #howGetIPs-preview{color:var(--adm-text-muted)}
-  #howGetIPs-preview strong{color:var(--adm-text-muted)}
   .wf-boolean-switch{background-color:var(--adm-surface-1)}
   .wf-boolean-switch .wf-boolean-switch-handle{background-color:var(--adm-surface-1)}
   .wf-boolean-switch.wf-disabled{border-color:var(--adm-border)}

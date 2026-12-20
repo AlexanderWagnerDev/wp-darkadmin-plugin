@@ -6,14 +6,6 @@
  * variables; scoped to Site Kit screens via the body class.
  */
 
-body[class*="googlesitekit"] {
-  --darkadmin-sk-accent: #93c9a8;
-  --mdc-theme-surface: var(--adm-surface-1);
-  --mdc-theme-on-surface: var(--adm-text);
-  --mdc-theme-text-primary-on-light: var(--adm-text);
-  --mdc-theme-text-secondary-on-light: var(--adm-text-muted);
-}
-
 /* Tinted notices and banners become dark surfaces with light text. */
 body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-notice,
 body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-banner-notification,
@@ -53,10 +45,15 @@ body[class*="googlesitekit"] .googlesitekit-error-retry-text {
 }
 
 body[class*="googlesitekit"] {
+  --darkadmin-sk-accent: #93c9a8;
+  --mdc-theme-surface: var(--adm-surface-1);
+  --mdc-theme-on-surface: var(--adm-text);
+  --mdc-theme-text-primary-on-light: var(--adm-text);
+  --mdc-theme-text-secondary-on-light: var(--adm-text-muted);
+  
   .mdc-button:not(:disabled){color:var(--darkadmin-sk-accent)}
   .mdc-button--raised::before, .mdc-button--raised::after, .mdc-button--unelevated::before, .mdc-button--unelevated::after{background-color:var(--adm-surface-1)}
   .mdc-checkbox__mixedmark{border-color:var(--adm-border)}
-  .mdc-dialog .mdc-dialog__surface{background-color:var(--adm-surface-1)}
   .mdc-linear-progress__buffer{background-color:var(--adm-surface-2)}
   .mdc-list-item--selected, .mdc-list-item--activated{color:var(--darkadmin-sk-accent)}
   .mdc-list-item--selected .mdc-list-item__graphic, .mdc-list-item--activated .mdc-list-item__graphic{color:var(--darkadmin-sk-accent)}
@@ -108,7 +105,6 @@ body[class*="googlesitekit"] {
   .googlesitekit-plugin .mdc-tab:focus{color:var(--darkadmin-sk-accent)}
   .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-text-field__input{color:var(--adm-text)}
   .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-floating-label{color:var(--adm-text)}
-  .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__leading, .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__notch, .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing{border-color:var(--adm-border)}
   .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__leading, .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__notch, .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing{border-color:var(--adm-border)}
   .googlesitekit-plugin .MuiCircularProgress-colorPrimary{color:var(--darkadmin-sk-accent)}
   .googlesitekit-plugin{color:var(--adm-text)}
