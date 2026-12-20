@@ -259,7 +259,7 @@ body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities
 }
 
 body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions a:hover,
-body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions button.components-button.is-link:hover {
+body.tools_page_ai-abilities-explorer .ai-abilities-explorer__list .ai-abilities-explorer__row-actions button.components-button.is-link:hover:not([aria-disabled="true"]) {
   color: var(--adm-link-hover) !important;
 }
 
