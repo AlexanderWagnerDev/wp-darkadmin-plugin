@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Newsletter 9.6: the section label (for example "Subscription") and the back arrow in the tab bar
+  were black on the dark heading bar.
+
 ## [0.8.0] - 2026-12-21
 
 ### Added
