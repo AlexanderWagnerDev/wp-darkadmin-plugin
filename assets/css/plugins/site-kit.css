@@ -35,6 +35,13 @@ body[class*="googlesitekit"] .googlesitekit-plugin .mdc-button:disabled {
   color: var(--adm-text-soft) !important;
 }
 
+/* Filled buttons keep light labels on their green or brown background. */
+body[class*="googlesitekit"] .mdc-button.mdc-button--raised:not(:disabled),
+body[class*="googlesitekit"] .mdc-button.mdc-button--unelevated:not(:disabled),
+body[class*="googlesitekit"] .googlesitekit-plugin .mdc-button.mdc-button--raised:not(:disabled) {
+  color: #fff;
+}
+
 /* Loading placeholders. */
 body[class*="googlesitekit"] .googlesitekit-preview-block__wrapper {
   background-color: var(--adm-surface-3) !important;
@@ -297,7 +304,6 @@ body[class*="googlesitekit"] {
   .googlesitekit-plugin .googlesitekit-user-settings-selection-panel .googlesitekit-selection-panel-footer{border-top-color:var(--adm-border)}
   h3.googlesitekit-frequency-selector-title{color:var(--adm-text-muted)}
   .googlesitekit-frequency-selector__current-subscription{background-color:var(--adm-surface-1);color:var(--adm-text-muted)}
-  .googlesitekit-frequency-selector__current-subscription--selected{color:var(--darkadmin-sk-accent)}
   .googlesitekit-frequency-selector .googlesitekit-frequency-selector__card{background-color:var(--adm-surface-2);color:var(--adm-text)}
   @media(min-width: 601px){
   .googlesitekit-frequency-selector .googlesitekit-frequency-selector__period{border-bottom-color:var(--adm-border)}
@@ -375,7 +381,6 @@ body[class*="googlesitekit"] {
   .googlesitekit-plugin .googlesitekit-user-input__question-info p{color:var(--adm-text-muted)}
   .googlesitekit-plugin p.googlesitekit-user-input__question-notice{color:var(--adm-text-muted)}
   .googlesitekit-plugin .googlesitekit-user-input__preview .googlesitekit-user-input__question-instructions--notice{background-color:var(--adm-surface-2);color:var(--adm-text)}
-  .googlesitekit-plugin .googlesitekit-user-input__preview-answer{color:var(--adm-text)}
   .googlesitekit-plugin .googlesitekit-user-input__preview-group+.googlesitekit-user-input__preview-group{border-top-color:var(--adm-border)}
   .googlesitekit-plugin .googlesitekit-user-input__preview-group-title p{color:var(--adm-text)}
   .googlesitekit-plugin .googlesitekit-user-input__preview-actions .googlesitekit-cta-link{color:var(--adm-text-muted)}

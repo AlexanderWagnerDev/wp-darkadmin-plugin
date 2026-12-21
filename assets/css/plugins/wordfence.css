@@ -311,9 +311,9 @@ body .wordfence legend {
 .wf-section-title > h6,
 ul.wf-option .wf-option-title,
 .wf-form-field .wf-option-title,
-.multiselect,
-.multiselect-single-label,
-.multiselect-single-label-text {
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect,
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-single-label,
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-single-label-text {
   color: var(--adm-text) !important;
 }
 
@@ -392,20 +392,20 @@ fieldset[disabled] .wf-form-control,
 }
 
 /* Vueform multiselect: group labels and pointed options are hardcoded in main.css. */
-.multiselect-group-label,
-.multiselect-group-label.is-pointed,
-.multiselect-option.is-pointed {
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-group-label,
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-group-label.is-pointed,
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-option.is-pointed {
   background: var(--adm-surface-3) !important;
   color: var(--adm-text) !important;
 }
 
-.multiselect.is-disabled,
-.multiselect-option.is-disabled {
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect.is-disabled,
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-option.is-disabled {
   background: var(--adm-surface-3) !important;
 }
 
-.multiselect-no-options,
-.multiselect-no-results {
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-no-options,
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-no-results {
   color: var(--adm-text-muted) !important;
 }
 
@@ -609,7 +609,7 @@ body.wp-admin .wrap.wordfence-ls .wfls-section-title-subtitle {
   color: var(--adm-text-muted) !important;
 }
 
-.multiselect-placeholder {
+body:is(.toplevel_page_Wordfence, [class*="wordfence_page_"]) .multiselect-placeholder {
   color: var(--adm-text-muted) !important;
 }
 
@@ -632,7 +632,6 @@ body:is([class*="page_Wordfence"], [class*="page_WFLS"]) {
   .wf-switch>li.wf-disabled{background-color:var(--adm-surface-2)}
   .wrap.wordfence p, .wrap.wordfence td, .wrap.wordfence li{color:var(--adm-text)}
   .wrap.wordfence h1, .wrap.wordfence h2, .wrap.wordfence h3, .wrap.wordfence h4, .wrap.wordfence h5, .wrap.wordfence h6{color:var(--adm-text)}
-  #wordfenceWorking{color:var(--adm-text-muted)}
   .wf-striped-table th{border-left-color:var(--adm-border)}
   .wf-striped-table thead th, .wf-striped-table thead td, .wf-striped-table tfoot th, .wf-striped-table tfoot td, .wf-striped-table tbody.thead th, .wf-striped-table tbody.thead td{color:var(--adm-text-muted);background-color:var(--adm-surface-2)}
   .wf-striped-table tbody tr.even td, .wf-striped-table tbody tr:nth-child(2n) td{background-color:var(--adm-surface-1)}
@@ -796,7 +795,6 @@ body:is([class*="page_Wordfence"], [class*="page_WFLS"]) {
   .wf-sortable.wf-unsorted:hover, .wf-sortable.wf-sorted-ascending:hover, .wf-sortable.wf-sorted-descending:hover, .wf-sortable.wf-sorted-ascending, .wf-sortable.wf-sorted-descending{background-color:var(--adm-surface-2)}
   .wf-nav>li>a:hover, .wf-nav>li>a:focus{background-color:var(--adm-surface-2)}
   .wf-nav>li.wf-disabled>a{color:var(--adm-text-muted)}
-  .wf-nav>li.wf-disabled>a:hover, .wf-nav>li.wf-disabled>a:focus{color:var(--adm-text-muted)}
   .wf-nav .wf-open>a, .wf-nav .wf-open>a:hover, .wf-nav .wf-open>a:focus{background-color:var(--adm-surface-2)}
   .wf-nav-tabs{border-bottom-color:var(--adm-border)}
   .wf-nav-tabs>li.wf-active>a, .wf-nav-tabs>li.wf-active>a:hover, .wf-nav-tabs>li.wf-active>a:focus{color:var(--adm-text-muted);background-color:var(--adm-surface-1);border-color:var(--adm-border)}
@@ -821,10 +819,8 @@ body:is([class*="page_Wordfence"], [class*="page_WFLS"]) {
   #wf-colorbox .wf-country-selector-options .wf-blocked-countries>li, .wf-drawer .wf-country-selector-options .wf-blocked-countries>li{background-color:var(--adm-surface-1);border-color:var(--adm-border)}
   #wf-colorbox .wf-country-selector-options .wf-blocked-countries>li:hover, #wf-colorbox .wf-country-selector-options .wf-blocked-countries>li:focus, .wf-drawer .wf-country-selector-options .wf-blocked-countries>li:hover, .wf-drawer .wf-country-selector-options .wf-blocked-countries>li:focus{background-color:var(--adm-surface-2)}
   #wf-colorbox .wf-country-selector-options .wf-blocked-countries>li.disabled>a, .wf-drawer .wf-country-selector-options .wf-blocked-countries>li.disabled>a{color:var(--adm-text-muted)}
-  #wf-colorbox .wf-country-selector-options .wf-blocked-countries>li.disabled>a:hover, #wf-colorbox .wf-country-selector-options .wf-blocked-countries>li.disabled>a:focus, .wf-drawer .wf-country-selector-options .wf-blocked-countries>li.disabled>a:hover, .wf-drawer .wf-country-selector-options .wf-blocked-countries>li.disabled>a:focus{color:var(--adm-text-muted)}
   .wf-tag-selected{background-color:var(--adm-surface-1);border-color:var(--adm-border)}
   #wf-tools-whois #wfrawhtml .wf-flex-row a.wf-flex-row-1{color:var(--adm-text-muted)}
-  #wf-gdpr-banner{color:var(--adm-text)}
   #wf-cboxContent{background-color:var(--adm-surface-1)}
   #wf-cboxLoadedContent{color:var(--adm-text)}
   #wf-colorbox.wf-modal .wf-modal-header{border-bottom-color:var(--adm-border)}
@@ -851,7 +847,6 @@ body:is([class*="page_Wordfence"], [class*="page_WFLS"]) {
   .wf-security-news time{color:var(--adm-text-muted)}
   .wf-security-news .wf-security-news-icon{background-color:var(--adm-surface-2)}
   .wf-security-news .wf-security-news-severity-urgent{background-color:var(--adm-surface-2)}
-  .wf-security-news .wf-security-news-severity-high .wf-security-news-icon, .wf-security-news .wf-security-news-severity-high .wf-security-news-badge{color:var(--adm-text)}
   .wf-security-news .wf-security-news-footer{background-color:var(--adm-surface-2);border-top-color:var(--adm-border)}
   .wf-security-news .wf-security-news-footer a{border-right-color:var(--adm-border)}
   .wf-security-news.wf-security-news-wf.wf-security-news-rich .wf-security-news-post{border-right-color:var(--adm-border)}
@@ -998,7 +993,6 @@ body:is([class*="page_Wordfence"], [class*="page_WFLS"]) {
   .wfls-sortable.wfls-unsorted:hover, .wfls-sortable.wfls-sorted-ascending:hover, .wfls-sortable.wfls-sorted-descending:hover, .wfls-sortable.wfls-sorted-ascending, .wfls-sortable.wfls-sorted-descending{background-color:var(--adm-surface-2)}
   .wfls-nav>li>a:hover, .wfls-nav>li>a:focus{background-color:var(--adm-surface-2)}
   .wfls-nav>li.wfls-disabled>a{color:var(--adm-text-muted)}
-  .wfls-nav>li.wfls-disabled>a:hover, .wfls-nav>li.wfls-disabled>a:focus{color:var(--adm-text-muted)}
   .wfls-nav .wfls-open>a, .wfls-nav .wfls-open>a:hover, .wfls-nav .wfls-open>a:focus{background-color:var(--adm-surface-2)}
   .wfls-nav-tabs{border-bottom-color:var(--adm-border)}
   .wfls-nav-tabs>li.wfls-active>a, .wfls-nav-tabs>li.wfls-active>a:hover, .wfls-nav-tabs>li.wfls-active>a:focus{color:var(--adm-text-muted);background-color:var(--adm-surface-1);border-color:var(--adm-border)}
