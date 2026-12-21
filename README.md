@@ -168,7 +168,6 @@ customization and Auto Dark Mode support.
   email bodies
 - Dark styles for **JetEngine** screens and the Crocoblock dashboard
 - Dark styles for **Settings > WP Rocket**
-- Dark styles for **Site Kit by Google** (dashboard, settings, features, setup and splash screens)
 
 ### Fixed
 
@@ -661,7 +660,6 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
   für Bestätigungen und E-Mails
 - Dark-Mode-Stile für die **JetEngine**-Seiten und das Crocoblock-Dashboard
 - Dark-Mode-Stile für **Einstellungen > WP Rocket**
-- Dark-Mode-Stile für **Site Kit by Google** (Dashboard, Einstellungen, Funktionen, Einrichtung und Startseite)
 
 ### Behoben
 
