@@ -119,6 +119,19 @@ body[class*="toplevel_page_newsletter_"] #tnp-heading h2 {
   color: var(--adm-text) !important;
 }
 
+/* Newsletter 9.6 sets the section label and back arrow to #000 !important. */
+body[class*="_page_newsletter_"] #tnp-heading .tnp-nav li.tnp-nav-title,
+body[class*="toplevel_page_newsletter_"] #tnp-heading .tnp-nav li.tnp-nav-title,
+body[class*="_page_newsletter_"] #tnp-heading .tnp-nav li.tnp-nav-title a,
+body[class*="toplevel_page_newsletter_"] #tnp-heading .tnp-nav li.tnp-nav-title a {
+  color: var(--adm-text) !important;
+}
+
+body[class*="_page_newsletter_"] #tnp-heading .tnp-nav li.tnp-nav-title,
+body[class*="toplevel_page_newsletter_"] #tnp-heading .tnp-nav li.tnp-nav-title {
+  border-right-color: var(--adm-border) !important;
+}
+
 body[class*="_page_newsletter_"] .tnp-title-help,
 body[class*="toplevel_page_newsletter_"] .tnp-title-help {
   background-color: var(--adm-surface-3) !important;
