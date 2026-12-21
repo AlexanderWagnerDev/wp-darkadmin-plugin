@@ -3,7 +3,7 @@
 [![WordPress](https://img.shields.io/badge/WordPress-6.3%2B-blue)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-8.0%2B-blue)](https://www.php.net/)
 [![License](https://img.shields.io/badge/License-GPLv2%2B-green)](https://www.gnu.org/licenses/gpl-2.0.html)
-[![Version](https://img.shields.io/badge/Version-0.7.1-orange)](https://github.com/AlexanderWagnerDev/wp-darkadmin-plugin)
+[![Version](https://img.shields.io/badge/Version-0.8.0-orange)](https://github.com/AlexanderWagnerDev/wp-darkadmin-plugin)
 
 <img src="DarkAdmin-Logo.png" alt="DarkAdmin-Logo" width="250px"/>
 
@@ -103,6 +103,28 @@ customization and Auto Dark Mode support.
 ---
 
 ## Changelog
+
+## [0.8.0] - 2026-12-21
+
+### Added
+
+- Dark styles for Site Kit by Google: dashboard, settings, features ("Add Features"), setup and
+  splash screens; loaded only on Site Kit screens
+
+### Fixed
+
+- Wordfence option titles, descriptions, switches, select values and checkboxes were dark on dark
+  (for example Firewall > Brute Force Protection)
+- Wordfence scan stage bar, scan results, Wordfence Care row, activity log, Security News widget and
+  the Login Security pages (tabs, buttons, links, notices) were light or hard to read
+- The WordPress AI plugin 1.6 screens Workspace, Tools > Abilities Explorer and Tools > MCP Access
+  were light; the flask icon in the AI page headers was black on the dark header
+- WordPress 7.2 admin menu icons (inline SVG) follow the "Text on Primary" color again when hovered,
+  open or current; the icon of a selected menu parent is no longer dimmed
+
+### Changed
+
+- Tested up to WordPress 7.2
 
 ## [0.7.1] - 2026-11-21
 
@@ -569,6 +591,30 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 ---
 
 ## Changelog
+
+## 0.8.0
+
+### Hinzugefügt
+
+- Dark-Mode-Stile für Site Kit by Google: Dashboard, Einstellungen, Funktionen („Add Features“),
+  Einrichtung und Startseite; werden nur auf Site-Kit-Seiten geladen
+
+### Behoben
+
+- Wordfence-Optionstitel, Beschreibungen, Schalter, Auswahlwerte und Checkboxen waren dunkel auf
+  dunkel (zum Beispiel Firewall > Brute-Force-Schutz)
+- Wordfence-Scan-Fortschrittsleiste, Scan-Ergebnisse, Wordfence-Care-Zeile, Aktivitätsprotokoll,
+  Security-News-Widget und die Login-Security-Seiten (Tabs, Buttons, Links, Hinweise) waren hell
+  oder schwer lesbar
+- Die Seiten des WordPress-AI-Plugins 1.6 Workspace, Werkzeuge > Abilities Explorer und Werkzeuge >
+  MCP Access waren hell; das Kolben-Icon in den AI-Seitenköpfen war schwarz auf dunklem Kopf
+- Die Admin-Menü-Icons von WordPress 7.2 (Inline-SVG) folgen beim Hovern, Öffnen und als aktueller
+  Eintrag wieder der Farbe „Text auf Primär“; das Icon eines ausgewählten Menü-Elternpunkts wird
+  nicht mehr abgedunkelt
+
+### Geändert
+
+- Getestet bis WordPress 7.2
 
 ## 0.7.1
 

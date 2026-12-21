@@ -4,7 +4,7 @@ Tags: dark mode, admin, dashboard, ui, accessibility
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.7.1
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,14 @@ Yes, enable "Dark Login Page" under Settings > DarkAdmin. It applies to everyone
 25. Settings Page - Excluded Plugins
 
 == Changelog ==
+= 0.8.0 =
+* Added: Dark styles for Site Kit by Google: dashboard, settings, features ("Add Features"), setup and splash screens; loaded only on Site Kit screens
+* Fixed: Wordfence option titles, descriptions, switches, select values and checkboxes were dark on dark (for example Firewall > Brute Force Protection)
+* Fixed: Wordfence scan stage bar, scan results, Wordfence Care row, activity log, Security News widget and the Login Security pages (tabs, buttons, links, notices) were light or hard to read
+* Fixed: The WordPress AI plugin 1.6 screens Workspace, Tools > Abilities Explorer and Tools > MCP Access were light; the flask icon in the AI page headers was black on the dark header
+* Fixed: WordPress 7.2 admin menu icons (inline SVG) follow the "Text on Primary" color again when hovered, open or current; the icon of a selected menu parent is no longer dimmed
+* Changed: Tested up to WordPress 7.2
+
 = 0.7.1 =
 * Fixed: The active preset tile is a disabled status indicator and no longer reloads the preset defaults, which reset every custom color and layout value without a confirmation
 * Fixed: The palette export writes the effective color for a cleared picker, so an exported palette can be imported again; an imported palette also becomes the picker default for the "Default" button
