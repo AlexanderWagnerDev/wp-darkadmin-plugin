@@ -1,0 +1,625 @@
+/**
+ * DarkAdmin - Site Kit by Google
+ *
+ * Dashboard, settings, features, setup and splash screens. Neutral light surfaces,
+ * borders and dark text from googlesitekit-admin-css are mapped to DarkAdmin
+ * variables; scoped to Site Kit screens via the body class.
+ */
+
+/* Tinted notices and banners become dark surfaces with light text. */
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-notice,
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-banner-notification,
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-banner {
+  background-color: var(--adm-surface-2) !important;
+  color: var(--adm-text) !important;
+}
+
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-notice :is(p, span, div, h3, h4, li, svg, .mdc-button--tertiary:not(:disabled)),
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-banner-notification :is(p, span, div, h3, h4, li),
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-banner :is(.googlesitekit-banner__title, .googlesitekit-banner__description, p, li) {
+  color: var(--adm-text) !important;
+}
+
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-notice a:not(.mdc-button),
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-notice a:not(.mdc-button) span,
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-banner-notification a:not(.mdc-button) span,
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-banner a:not(.mdc-button) span {
+  color: var(--adm-link) !important;
+}
+
+body[class*="googlesitekit"] .googlesitekit-plugin .googlesitekit-banner p.googlesitekit-banner__help-text {
+  color: var(--adm-text-muted) !important;
+}
+
+body[class*="googlesitekit"] .googlesitekit-plugin .mdc-button:disabled {
+  color: var(--adm-text-soft) !important;
+}
+
+/* Filled buttons keep light labels on their green or brown background. */
+body[class*="googlesitekit"] .mdc-button.mdc-button--raised:not(:disabled),
+body[class*="googlesitekit"] .mdc-button.mdc-button--unelevated:not(:disabled),
+body[class*="googlesitekit"] .googlesitekit-plugin .mdc-button.mdc-button--raised:not(:disabled) {
+  color: #fff;
+}
+
+/* Loading placeholders. */
+body[class*="googlesitekit"] .googlesitekit-preview-block__wrapper {
+  background-color: var(--adm-surface-3) !important;
+}
+
+body[class*="googlesitekit"] .googlesitekit-error-retry-text {
+  color: #f4a58a;
+}
+
+body[class*="googlesitekit"] {
+  --darkadmin-sk-accent: #93c9a8;
+  --mdc-theme-surface: var(--adm-surface-1);
+  --mdc-theme-on-surface: var(--adm-text);
+  --mdc-theme-text-primary-on-light: var(--adm-text);
+  --mdc-theme-text-secondary-on-light: var(--adm-text-muted);
+  
+  .mdc-button:not(:disabled){color:var(--darkadmin-sk-accent)}
+  .mdc-button--raised::before, .mdc-button--raised::after, .mdc-button--unelevated::before, .mdc-button--unelevated::after{background-color:var(--adm-surface-1)}
+  .mdc-checkbox__mixedmark{border-color:var(--adm-border)}
+  .mdc-linear-progress__buffer{background-color:var(--adm-surface-2)}
+  .mdc-list-item--selected, .mdc-list-item--activated{color:var(--darkadmin-sk-accent)}
+  .mdc-list-item--selected .mdc-list-item__graphic, .mdc-list-item--activated .mdc-list-item__graphic{color:var(--darkadmin-sk-accent)}
+  .mdc-menu-surface{background-color:var(--adm-surface-1);color:var(--adm-text)}
+  .mdc-card{background-color:var(--adm-surface-1)}
+  .mdc-chip:hover{color:var(--adm-text)}
+  .mdc-chip-set--choice .mdc-chip.mdc-chip--selected{color:var(--darkadmin-sk-accent)}
+  .mdc-chip-set--choice .mdc-chip.mdc-chip--selected:hover{color:var(--darkadmin-sk-accent)}
+  .mdc-chip-set--choice .mdc-chip .mdc-chip__checkmark-path{stroke:var(--darkadmin-sk-accent)}
+  .mdc-chip-set--choice .mdc-chip--selected{background-color:var(--adm-surface-1)}
+  .mdc-dialog .mdc-dialog__surface{background-color:var(--adm-surface-1)}
+  .mdc-select--with-leading-icon:not(.mdc-select--disabled) .mdc-select__icon{color:var(--adm-text)}
+  .mdc-select__menu .mdc-list .mdc-list-item--selected{color:var(--adm-text)}
+  .mdc-tab .mdc-tab__text-label{color:var(--adm-text)}
+  .mdc-tab .mdc-tab__icon{color:var(--adm-text)}
+  .mdc-tab--active .mdc-tab__text-label{color:var(--darkadmin-sk-accent)}
+  .mdc-tab--active .mdc-tab__icon{color:var(--darkadmin-sk-accent)}
+  .mdc-text-field--textarea.mdc-text-field--disabled{background-color:var(--adm-surface-2)}
+  .mdc-switch:not(.mdc-switch--checked) .mdc-switch__thumb{background-color:var(--adm-surface-1);border-color:var(--adm-border)}
+  .googlesitekit-plugin .mdc-button:not(:disabled){color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .mdc-button--raised::before, .googlesitekit-plugin .mdc-button--raised::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .mdc-button--danger::before, .googlesitekit-plugin .mdc-button--danger::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .mdc-button--dropdown:not(:disabled){color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-button--dropdown:hover:not(:disabled), .googlesitekit-plugin .mdc-button--dropdown:active:not(:disabled), .googlesitekit-plugin .mdc-button--dropdown:focus:not(:disabled){background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .mdc-button--inverse::before, .googlesitekit-plugin .mdc-button--inverse::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .mdc-button--tertiary:not(:disabled){color:var(--adm-text-muted)}
+  .googlesitekit-plugin .mdc-button--tertiary:hover::before, .googlesitekit-plugin .mdc-button--tertiary:hover::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .mdc-button--tertiary:hover:not(:disabled){color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-button--tertiary:active::before, .googlesitekit-plugin .mdc-button--tertiary:active::after, .googlesitekit-plugin .mdc-button--tertiary:focus::before, .googlesitekit-plugin .mdc-button--tertiary:focus::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .mdc-button--tertiary:active:not(:disabled), .googlesitekit-plugin .mdc-button--tertiary:focus:not(:disabled){color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-checkbox .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate)~.mdc-checkbox__background{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .mdc-checkbox .mdc-checkbox__mixedmark{border-color:var(--adm-border)}
+  .googlesitekit-plugin .mdc-checkbox .mdc-checkbox__native-control{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-dialog .mdc-dialog__lead, .googlesitekit-plugin .mdc-dialog .mdc-dialog__title{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-dialog .mdc-dialog__content{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-form-field{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-list.mdc-list--underlined .mdc-list-item, .googlesitekit-plugin .mdc-list.mdc-list--underlined .googlesitekit-view-only-menu .googlesitekit-view-only-menu__list-item, .googlesitekit-plugin .googlesitekit-view-only-menu .mdc-list.mdc-list--underlined .googlesitekit-view-only-menu__list-item{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .mdc-radio .mdc-radio__native-control{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-radio__description{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .mdc-select:not(.mdc-select--disabled) .mdc-select__native-control, .googlesitekit-plugin .mdc-select:not(.mdc-select--disabled) .mdc-select__selected-text{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-select:not(.mdc-select--disabled) .mdc-floating-label{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-select:not(.mdc-select--disabled).mdc-select--focused .mdc-floating-label{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-select:not(.mdc-select--disabled) .mdc-notched-outline__leading, .googlesitekit-plugin .mdc-select:not(.mdc-select--disabled) .mdc-notched-outline__notch, .googlesitekit-plugin .mdc-select:not(.mdc-select--disabled) .mdc-notched-outline__trailing{border-color:var(--adm-border)}
+  .googlesitekit-plugin .mdc-select.mdc-select--focused:not(.mdc-select--disabled) .mdc-floating-label--float-above{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .mdc-select+.mdc-select-helper-text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .mdc-switch:not(.mdc-switch--checked) .mdc-switch__track{background-color:var(--adm-surface-2);border-color:var(--adm-border)}
+  .googlesitekit-plugin .mdc-switch .mdc-switch__native-control{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-tab.mdc-tab--active .mdc-tab__text-label{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .mdc-tab:focus{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-text-field__input{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-floating-label{color:var(--adm-text)}
+  .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__leading, .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__notch, .googlesitekit-plugin .mdc-text-field:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing{border-color:var(--adm-border)}
+  .googlesitekit-plugin .MuiCircularProgress-colorPrimary{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin{color:var(--adm-text)}
+  .googlesitekit-plugin h1, .googlesitekit-plugin h2, .googlesitekit-plugin h3, .googlesitekit-plugin h4, .googlesitekit-plugin h5, .googlesitekit-plugin h6{color:var(--adm-text)}
+  .googlesitekit-activation .googlesitekit-activation__auto-updates-label{color:var(--adm-text)}
+  #googlesitekit-notice-activated.googlesitekit-notice-activated--with-auto-updates-checkbox{background-color:var(--adm-surface-1)}
+  #googlesitekit-notice-activated.googlesitekit-notice-activated--with-auto-updates-checkbox .googlesitekit-activation__auto-updates .googlesitekit-activation__auto-updates-label{color:var(--adm-text-muted)}
+  .googlesitekit-accordion{border-color:var(--adm-border)}
+  .googlesitekit-accordion .googlesitekit-accordion__header .googlesitekit-icon-wrapper svg{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-analytics-cta{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-analytics-cta .googlesitekit-analytics-cta__preview-graph{background-color:var(--adm-surface-1)}
+  #dashboard-widgets .googlesitekit-plugin .googlesitekit-analytics-cta h3.googlesitekit-analytics-cta__preview-graph--title, .googlesitekit-plugin .googlesitekit-analytics-cta .googlesitekit-analytics-cta__preview-graph--title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-analytics-cta .googlesitekit-analytics-cta__preview-graph--bar{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-activate-analytics-cta{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-activate-analytics-cta .googlesitekit-activate-analytics-cta__description{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-activate-analytics-cta .googlesitekit-activate-analytics-cta__description a{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-activate-analytics-cta .googlesitekit-activate-analytics-cta__title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-activate-analytics-cta .googlesitekit-activate-analytics-cta__actions .googlesitekit-activate-analytics-cta__button--secondary{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-activate-analytics-cta .googlesitekit-activate-analytics-cta__actions .googlesitekit-activate-analytics-cta__button--primary::before, .googlesitekit-plugin .googlesitekit-activate-analytics-cta .googlesitekit-activate-analytics-cta__actions .googlesitekit-activate-analytics-cta__button--primary::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-activate-analytics-cta.googlesitekit-activate-analytics-cta--error .googlesitekit-activate-analytics-cta__actions .googlesitekit-activate-analytics-cta__button--primary::before, .googlesitekit-plugin .googlesitekit-activate-analytics-cta.googlesitekit-activate-analytics-cta--error .googlesitekit-activate-analytics-cta__actions .googlesitekit-activate-analytics-cta__button--primary::after{background-color:var(--adm-surface-1)}
+  .autocomplete__wrapper .autocomplete__input{border-color:var(--adm-border);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-change-badge.googlesitekit-change-badge--zero{background-color:var(--adm-surface-2);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-chip{border-color:var(--adm-border);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-chip.mdc-chip--selected .mdc-chip__checkmark-path{stroke:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-chip-multi-select__item.googlesitekit-chip{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-cta, #dashboard-widgets .inside .googlesitekit-plugin .googlesitekit-cta{background-color:var(--adm-surface-2)}
+  .googlesitekit-wp-dashboard .googlesitekit-plugin .googlesitekit-cta--error, .googlesitekit-wp-dashboard #dashboard-widgets .inside .googlesitekit-plugin .googlesitekit-cta--error{background-color:var(--adm-surface-1)}
+  .googlesitekit-wp-dashboard .googlesitekit-plugin .googlesitekit-cta, .googlesitekit-wp-dashboard #dashboard-widgets .inside .googlesitekit-plugin .googlesitekit-cta{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-cta .googlesitekit-cta__title, #dashboard-widgets .inside .googlesitekit-plugin .googlesitekit-cta .googlesitekit-cta__title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-cta .googlesitekit-cta__description, #dashboard-widgets .inside .googlesitekit-plugin .googlesitekit-cta .googlesitekit-cta__description{color:var(--adm-text)}
+  button.googlesitekit-cta-link{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .googlesitekit-navigation{background-color:var(--adm-surface-1);border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-navigation .mdc-chip{background-color:var(--adm-surface-1);border-color:var(--adm-border);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-navigation .mdc-chip--selected{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .googlesitekit-navigation--is-sticky{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-navigation--is-sticky+.googlesitekit-entity-header{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-navigation--entityDashboard{border-bottom-color:var(--adm-border)}
+  .googlesitekit-data-block .googlesitekit-data-block__title{color:var(--adm-text-muted)}
+  .googlesitekit-data-block .googlesitekit-data-block__datapoint{color:var(--adm-text)}
+  .googlesitekit-data-block .googlesitekit-data-block__change{color:var(--adm-text-muted)}
+  .googlesitekit-data-block .googlesitekit-data-block__value{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-dialog .googlesitekit-dialog__title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-dialog .googlesitekit-dialog__subtitle{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-dialog .googlesitekit-dialog__footer{border-top-color:var(--adm-border)}
+  .googlesitekit-device-size-tab-bar .mdc-tab-scroller__scroll-content button.mdc-tab{background-color:var(--adm-surface-2)}
+  .googlesitekit-device-size-tab-bar .mdc-tab-scroller__scroll-content button.mdc-tab svg{color:var(--adm-text-muted)}
+  .googlesitekit-dropdown-menu.googlesitekit-dropdown-menu__icon-menu .mdc-button--dropdown{color:var(--adm-text-muted)}
+  .googlesitekit-dropdown-menu .mdc-button--dropdown[aria-expanded=true]{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-entity-header{background-color:var(--adm-surface-1);color:var(--adm-text-muted)}
+  .googlesitekit-navigation--is-sticky+.googlesitekit-plugin .googlesitekit-entity-header{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-entity-header__back .mdc-button:not(:disabled){color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-entity-header__back .mdc-button:not(:disabled):hover{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-entity-search{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-entity-search .googlesitekit-entity-search__actions svg{color:var(--adm-text-muted)}
+  @media(min-width: 783px){
+  .googlesitekit-plugin .googlesitekit-entity-search .autocomplete__input{border-color:var(--adm-border)}
+  }
+  .googlesitekit-plugin .googlesitekit-entity-search .autocomplete__menu{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-entity-search .autocomplete__option{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-entity-search .mdc-button{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-error-handler .mdc-button::before, .googlesitekit-plugin .googlesitekit-error-handler .mdc-button::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-features-menu-item .googlesitekit-cta-link{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-features-menu-item .googlesitekit-cta-link .googlesitekit-icon-wrapper{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-gathering-data-notice.googlesitekit-gathering-data-notice--has-style-small span{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-gathering-data-notice.googlesitekit-gathering-data-notice--has-style-default span{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-gathering-data-notice.googlesitekit-gathering-data-notice--has-style-overlay span{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-gathering-data-notice.googlesitekit-gathering-data-notice--has-style-small-overlay span{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-gathering-data-notice.googlesitekit-gathering-data-notice--has-style-large span{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-subheader{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-subheader:not(:empty){border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-header{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-header .googlesitekit-date-range-selector .mdc-button--dropdown{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-header .googlesitekit-date-range-selector .mdc-button--dropdown:hover{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-header .googlesitekit-dropdown-menu.googlesitekit-dropdown-menu__icon-menu .mdc-button--dropdown:hover{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-date-range-picker__panel{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-date-range-picker__rail{border-right-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-help-menu-link .googlesitekit-cta-link{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-help-menu .googlesitekit-cta-link .googlesitekit-icon-wrapper{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-image-radio>label{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-image-radio>label span{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-image-radio .image-radio .mdc-image-radio__background .mdc-image-radio__content{background-color:var(--adm-surface-1);border-color:var(--adm-border);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-image-radio .image-radio .mdc-image-radio__background .mdc-image-radio__content--no-image{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-image-radio .image-radio:hover .mdc-image-radio__content::after{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-image-radio .image-radio:hover .mdc-image-radio__content--no-image{background-color:var(--adm-surface-2)}
+  .googlesitekit-layout{background-color:var(--adm-surface-1)}
+  .googlesitekit-layout .googlesitekit-layout__header{border-bottom-color:var(--adm-border)}
+  .googlesitekit-layout .googlesitekit-layout__footer{border-top-color:var(--adm-border)}
+  .googlesitekit-logo{color:var(--adm-text)}
+  .googlesitekit-module-outro{background-color:var(--adm-surface-1)}
+  .googlesitekit-noscript{background-color:var(--adm-surface-1)}
+  .googlesitekit-opt-in--layout-stacked .mdc-form-field label{color:var(--adm-text)}
+  .googlesitekit-opt-in--layout-stacked .googlesitekit-opt-in__description{color:var(--adm-text-muted)}
+  .googlesitekit-opt-in--border{border-top-color:var(--adm-border)}
+  .googlesitekit-overlay .googlesitekit-overlay__icon{background-color:var(--adm-surface-2)}
+  .googlesitekit-overlay .googlesitekit-overlay__icon svg{color:var(--adm-text)}
+  .googlesitekit-popper__arrow{color:var(--adm-text)}
+  .googlesitekit-post-searcher .googlesitekit-post-searcher__label{background-color:var(--adm-surface-1);color:var(--adm-text-muted)}
+  .googlesitekit-progress-segments{background-color:var(--adm-surface-1)}
+  .googlesitekit-progress-segments .googlesitekit-progress-segments__segment{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-repeater .googlesitekit-repeater__remove{color:var(--adm-text-muted)}
+  .googlesitekit-scrollable-tabs .googlesitekit-scrollable-tabs__arrow{background-color:var(--adm-surface-1);color:var(--adm-text)}
+  .googlesitekit-selection-box{border-bottom-color:var(--adm-border)}
+  .googlesitekit-selection-box .mdc-checkbox__description{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-selection-panel-header p{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-selection-panel-header__close{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-selection-panel__loading{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-selection-panel-items .googlesitekit-selection-panel-items__subheading{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-selection-panel-item{border-bottom-color:var(--adm-border)}
+  @media(min-width: 960px){
+  .googlesitekit-plugin .googlesitekit-selection-panel-item{border-color:var(--adm-border)}
+  }
+  .googlesitekit-plugin .googlesitekit-selection-panel-item .googlesitekit-selection-panel-item__suffix{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-selection-panel-footer{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-selection-panel-footer__item-count .googlesitekit-selection-panel-footer__item-count--max-count{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-selection-panel-footer__actions .googlesitekit-cta-link{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-sharing-settings__button.mdc-button{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-role-select__button{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .googlesitekit-user-role-select__button:not(:disabled){background-color:var(--adm-surface-1);color:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .googlesitekit-user-role-select__button svg{fill:var(--darkadmin-sk-accent)}
+  .googlesitekit-plugin .googlesitekit-dashboard-sharing-settings{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-role-select__current-roles{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-dashboard-sharing-settings__module{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin p.googlesitekit-dashboard-sharing-settings__note{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-dashboard-sharing-settings__column--manage .googlesitekit-dashboard-sharing-settings__note svg{fill:var(--adm-text-muted)}
+  .googlesitekit-plugin p.googlesitekit-dashboard-sharing-settings__notice{background-color:var(--adm-surface-2);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-side-sheet{background-color:var(--adm-surface-1)}
+  .googlesitekit-source-link{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-stepper__step-progress-line{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-stepper__step-title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-stepper__step--upcoming .googlesitekit-stepper__step-title{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-stepper--rail .googlesitekit-stepper__step-progress::after, .googlesitekit-plugin .googlesitekit-stepper--rail .googlesitekit-stepper__step-progress::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-tab-bar__settings .mdc-tab{background-color:var(--adm-surface-1);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-tab-bar__settings .mdc-ripple-upgraded--background-focused::before, .googlesitekit-plugin .googlesitekit-tab-bar__settings .mdc-ripple-upgraded--background-focused::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-tab-bar__settings .mdc-tab__text-label{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-tab-bar--start-aligned-high-contrast{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-tab-bar--start-aligned-high-contrast .mdc-tab-scroller__scroll-content .mdc-tab .mdc-tab__content{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-tab-bar--start-aligned-high-contrast .mdc-tab-scroller__scroll-content .mdc-tab.mdc-tab--active .mdc-tab__content{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-table .googlesitekit-table__head-row{border-bottom-color:var(--adm-border)}
+  .googlesitekit-table .googlesitekit-table__head-item{color:var(--adm-text)}
+  .googlesitekit-table .googlesitekit-table__body{color:var(--adm-text)}
+  .googlesitekit-table .googlesitekit-table__body-row{border-bottom-color:var(--adm-border)}
+  .googlesitekit-tooltip .MuiTooltip-arrow{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-menu{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-user-menu__item-label{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-menu__details{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-user-menu__details-info__name{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-menu__details-info__email{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-view-only-menu p{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-view-only-menu .googlesitekit-view-only-menu__signin{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-view-only-menu .googlesitekit-view-only-menu__service--name{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-view-only-menu .googlesitekit-view-only-menu__service--owner{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget-tab-bar::after{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-widget-tab-bar .mdc-tab .mdc-tab__text-label{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget-tab-bar .mdc-tab--active .mdc-tab__text-label{color:var(--darkadmin-sk-accent)}
+  .googlesitekit-signin-box{background-color:var(--adm-surface-1);border-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-adsense-site-stats .google-visualization-tooltip, .googlesitekit-plugin .googlesitekit-analytics-site-stats .google-visualization-tooltip, .googlesitekit-plugin .googlesitekit-search-console-site-stats .google-visualization-tooltip, .googlesitekit-plugin .googlesitekit-unique-visitors-chart-widget .google-visualization-tooltip{border-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-adsense-site-stats .googlesitekit-visualization-tooltip strong, .googlesitekit-plugin .googlesitekit-analytics-site-stats .googlesitekit-visualization-tooltip strong, .googlesitekit-plugin .googlesitekit-search-console-site-stats .googlesitekit-visualization-tooltip strong, .googlesitekit-plugin .googlesitekit-unique-visitors-chart-widget .googlesitekit-visualization-tooltip strong{color:var(--adm-text)}
+  .googlesitekit-dashboard-module-header .googlesitekit-dashboard-module-header__title{color:var(--adm-text-muted)}
+  .googlesitekit-pagespeed-widget .googlesitekit-pagespeed-widget__header{border-bottom-color:var(--adm-border)}
+  .googlesitekit-pagespeed-widget .googlesitekit-pagespeed-report__footer{border-top-color:var(--adm-border)}
+  .googlesitekit-pagespeed-widget .googlesitekit-pagespeed-report__footer button.googlesitekit-cta-link{color:var(--adm-text-muted)}
+  .googlesitekit-pagespeed-widget .googlesitekit-pagespeed-report__row p, .googlesitekit-pagespeed-widget .googlesitekit-pagespeed-report__footer p{color:var(--adm-text-muted)}
+  .googlesitekit-pagespeed-widget .googlesitekit-pagespeed--recommendations .googlesitekit-accordion{color:var(--adm-text)}
+  .googlesitekit-pagespeed-report-metric__title{color:var(--adm-text)}
+  .googlesitekit-pagespeed-report-metric__hint-text{color:var(--adm-text-muted)}
+  .googlesitekit-wizard-auth{border-bottom-color:var(--adm-border)}
+  .googlesitekit-wizard-module{border-color:var(--adm-border)}
+  .googlesitekit-wizard-progress{background-color:var(--adm-surface-1)}
+  @media(min-width: 600px){
+  .googlesitekit-wizard-progress{border-bottom-color:var(--adm-border)}
+  }
+  .googlesitekit-plugin .googlesitekit-wizard-progress-step .googlesitekit-wizard-progress-step__number-wrapper::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-wizard-progress-step .googlesitekit-wizard-progress-step__number{background-color:var(--adm-surface-2);border-color:var(--adm-border);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-wizard-progress-step .googlesitekit-wizard-progress-step__text{color:var(--adm-text-muted)}
+  @media(min-width: 600px){
+  .googlesitekit-plugin .googlesitekit-wizard-progress-step--1 .googlesitekit-wizard-progress-step__number-wrapper::after, .googlesitekit-plugin .googlesitekit-wizard-progress-step--completeSetup .googlesitekit-wizard-progress-step__number-wrapper::after{background-color:var(--adm-surface-1)}
+  }
+  .googlesitekit-wizard-step{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-key-metrics-setup .googlesitekit-user-input__select-options-wrapper .googlesitekit-user-input__select-option{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-key-metrics-setup .googlesitekit-user-input__select-options-wrapper .googlesitekit-user-input__select-option:first-child{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-key-metrics-setup__heading p{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-chip-tab-group .googlesitekit-chip-tab-group__chip-item, .googlesitekit-plugin .googlesitekit-chip-tab-group .googlesitekit-chip-tab-group__tab-items .mdc-tab{background-color:var(--adm-surface-2);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-chip-tab-group .googlesitekit-chip-tab-group__tab-items{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-chip-tab-group .googlesitekit-chip-tab-group__chip-item-new-dot{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-chip-tab-group .googlesitekit-chip-tab-group__chip-item-svg__suggested path{fill:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-chip-tab-group .googlesitekit-chip-tab-group__tab-item-mobile-svg.googlesitekit-chip-tab-group__tab-item-mobile-svg--suggested svg path{fill:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-settings-selection-panel{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-settings-selection-panel .googlesitekit-user-settings-selection__panel-description span{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-settings-selection-panel .googlesitekit-selection-panel-subscribe-actions .mdc-button--tertiary.googlesitekit-button-icon--spinner__running svg circle{stroke:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-settings-selection-panel .googlesitekit-selection-panel-footer{border-top-color:var(--adm-border)}
+  h3.googlesitekit-frequency-selector-title{color:var(--adm-text-muted)}
+  .googlesitekit-frequency-selector__current-subscription{background-color:var(--adm-surface-1);color:var(--adm-text-muted)}
+  .googlesitekit-frequency-selector .googlesitekit-frequency-selector__card{background-color:var(--adm-surface-2);color:var(--adm-text)}
+  @media(min-width: 601px){
+  .googlesitekit-frequency-selector .googlesitekit-frequency-selector__period{border-bottom-color:var(--adm-border)}
+  }
+  .googlesitekit-plugin .googlesitekit-user-search-input__input{border-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-user-search-input__input::placeholder{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-search-input__clear{background-color:var(--adm-surface-2);color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-search-input__clear:hover{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-list__empty{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-row:not(:last-child){border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-user-row__name{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-row__role{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-row__email{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-row__success{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-row__unsubscribed{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-row__dismiss{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-row__dismiss:hover{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-pdf-download-panel{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-pdf-download-panel .googlesitekit-selection-panel-header p{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-pdf-download-panel__section-group{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-pdf-download-panel__section label, .googlesitekit-plugin .googlesitekit-pdf-download-panel__sub-section label{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-pdf-download-panel__footer{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-setup .googlesitekit-setup__step{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-setup .googlesitekit-setup__footer{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-setup .googlesitekit-setup__splash{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-setup .googlesitekit-setup__step-hint p{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-setup__wrapper{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-setup__wrapper .googlesitekit-setup__intro-title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-setup-analytics-notice{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-setup-analytics-notice label{color:var(--adm-text)}
+  &.googlesitekit-setup-flow .googlesitekit-page{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-splash .googlesitekit-setup__title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-splash .googlesitekit-setup__services-list-item-name{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-splash .googlesitekit-opt-in label{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-splash .googlesitekit-setup__analytics-opt-in-wrapper{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-splash .googlesitekit-setup__analytics-opt-in-wrapper .mdc-checkbox__description{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-setup-module .googlesitekit-setup-module__list-wrapper{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-setup__wrapper--adsense-connect .googlesitekit-setup-module--adsense__stage-caption h4{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-setup__wrapper--adsense-connect .googlesitekit-setup-module--adsense__stage-caption p{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-setup__wrapper--adsense-connect .googlesitekit-setup-module--adsense__stage-caption--current--static p, .googlesitekit-plugin .googlesitekit-setup__wrapper--adsense-connect .googlesitekit-setup-module--adsense__stage-caption--current--enter p, .googlesitekit-plugin .googlesitekit-setup__wrapper--adsense-connect .googlesitekit-setup-module--adsense__stage-caption--current--leave p{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-settings-connect-module{border-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-settings-consent-mode .googlesitekit-settings-consent-mode-switch__enabled-notice, .googlesitekit-plugin .googlesitekit-settings-consent-mode .googlesitekit-settings-consent-mode-requirements__description{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-settings-consent-mode .googlesitekit-settings-consent-mode-requirement{border-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-settings-email-reporting .googlesitekit-settings-email-reporting__switch .mdc-switch+label .googlesitekit-settings-email-reporting__label-description{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-module-settings-group{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-module-settings-group .googlesitekit-module-settings-group__helper-text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-settings-module{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__status{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__status-icon--not-connected, .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__status-icon--warning{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__content{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__fields-group{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__fields-group--read-only .mdc-text-field-helper-text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__meta-item .googlesitekit-settings-module__meta-item-type{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__meta-item .googlesitekit-settings-module__meta-item-data{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__meta-item .googlesitekit-settings-module__meta-item-info{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-settings-module .googlesitekit-settings-module__header .googlesitekit-icon-wrapper svg{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-settings-user-input .googlesitekit-settings-user-input__heading-container{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-settings-user-input .googlesitekit-settings-user-input__heading{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-input__heading{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-input__subtitle{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-input__content .mdc-linear-progress__buffer{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-user-input__congrats{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-user-input__note{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-input__footer{background-color:var(--adm-surface-1);border-top-color:var(--adm-border)}
+  .googlesitekit-plugin p.googlesitekit-user-input__select-instruction{color:var(--adm-text)}
+  @media(min-width: 600px){
+  .googlesitekit-plugin p.googlesitekit-user-input__select-instruction{color:var(--adm-text-muted)}
+  }
+  .googlesitekit-plugin .googlesitekit-user-input__author p{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-input__author .googlesitekit-user-input__author-info{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-input__question, .googlesitekit-plugin .googlesitekit-user-input__preview{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-user-input__question-number, .googlesitekit-plugin p.googlesitekit-user-input__preview-subheader{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-input__question-instructions h1{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-input__question-instructions .googlesitekit-user-input__question-instructions--description{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-input__question-info p{color:var(--adm-text-muted)}
+  .googlesitekit-plugin p.googlesitekit-user-input__question-notice{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-input__preview .googlesitekit-user-input__question-instructions--notice{background-color:var(--adm-surface-2);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-input__preview-group+.googlesitekit-user-input__preview-group{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-user-input__preview-group-title p{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-input__preview-actions .googlesitekit-cta-link{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-user-input__preview--editing .googlesitekit-user-input__preview-group--individual-cta:not(.googlesitekit-user-input__preview-group--editing)::after{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-user-input__select-option label{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-user-input__select-option:not(:last-child){border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-user-input__buttons button.googlesitekit-cta-link{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-metric-selection .googlesitekit-user-input__footer-container--fullscreen .googlesitekit-selection-panel-footer{background-color:var(--adm-surface-1);border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-effort-indicator__icons{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-feature-card .googlesitekit-effort-indicator__label{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-feature-card__dismiss{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-notice.googlesitekit-feature-card__requirements-notice{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-notice.googlesitekit-feature-card__requirements-notice .googlesitekit-notice__icon{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-feature-card--in-progress .googlesitekit-feature-card__actions .mdc-button--raised:not(:disabled)::before, .googlesitekit-plugin .googlesitekit-feature-card--in-progress .googlesitekit-feature-card__actions .mdc-button--raised:not(:disabled)::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-feature-details-panel__images{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-feature-details-panel__relevancy{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-feature-details-panel__actions{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-feature-service-identity__icon{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-text-field-conversion-tracking-id .googlesitekit-text-field-conversion-tracking-id-prefix.mdc-text-field__icon{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__title, .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__step-title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__step:not(:last-child)::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__step--active .googlesitekit-ads-conversion-tracking-intent__step-marker{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__tag{border-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__tag-logo{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__tag-name{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__tag-id, .googlesitekit-plugin .googlesitekit-ads-conversion-tracking-intent__note{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-setup-module--ads .googlesitekit-setup-module--ads--setup-container .divider-line{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-setup-module--ads .googlesitekit-setup-module--ads--setup-container .divider-label{background-color:var(--adm-surface-1);color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-ads-settings-fields p.googlesitekit-settings-module__fields-group-helper-text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .mdc-dialog.googlesitekit-dialog-woocommerce-redirect .mdc-dialog__actions button.mdc-button--tertiary .MuiCircularProgress-colorPrimary{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-ad-blocking-recovery__footer{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-ad-blocking-recovery__footer-cancel button{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-ad-blocking-recovery__step .googlesitekit-stepper__step-content>p{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-ad-blocking-recovery__step-create-message .googlesitekit-ad-blocking-recovery__create-message-footer-actions .googlesitekit-cta-link{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-ad-blocking-recovery__step-create-message p.googlesitekit-ad-blocking-recovery__create-message-footer-note{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-ai-disclosure__text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-module-settings-group--improve-measurement .googlesitekit-cta-link{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-settings-measurement-row--loading{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-settings-measurement-row__content{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-setup-module--analytics.googlesitekit-setup-module .googlesitekit-plugin-conversion-tracking-notice{color:var(--adm-text)}
+  @media(max-width: 960px){
+  .googlesitekit-plugin .googlesitekit-setup-module--analytics.googlesitekit-setup-module .googlesitekit-analytics-setup__form .googlesitekit-setup-module__action{background-color:var(--adm-surface-1);border-top-color:var(--adm-border)}
+  }
+  .googlesitekit-plugin .googlesitekit-setup-module--analytics.googlesitekit-setup-module .googlesitekit-analytics-setup__form .googlesitekit-analytics-enable-enhanced-measurement .googlesitekit-module-settings-group__helper-text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-initial-setup--analytics-4{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tiles-group .googlesitekit-site-goals-tiles-group__title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__header .googlesitekit-info-tooltip{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__title::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__header-label.googlesitekit-typography{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__zero-state{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__metric{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__subtext{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__change-container .googlesitekit-change-badge.googlesitekit-change-badge--zero{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile .googlesitekit-site-goals-tile__comparison-label{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile.googlesitekit-site-goals-tile--primary__negative{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-site-goals-tile.googlesitekit-site-goals-tile--primary__neutral{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__title.googlesitekit-typography{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__header-label.googlesitekit-typography{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__zero-state, .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__error{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__cell--label, .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__cell--value{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__secondary-value{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-breakdown-tabs::after{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-site-goals-breakdown-tabs .mdc-tab{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-breakdown-tabs .mdc-tab .googlesitekit-info-tooltip{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-goal-drivers-group .googlesitekit-site-goals-goal-drivers-section__tile::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-site-goals-goal-drivers-group .googlesitekit-site-goals-goal-drivers-section__tile::after{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__custom-dimensions-missing-title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-table-tile .googlesitekit-table-tile__custom-dimensions-missing-description{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-site-goals-selection-panel .googlesitekit-selection-panel-item{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-site-goals-selection-panel__section-toggle-icon{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-site-goals-selection-panel__section-title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-site-goals-selection-panel__items-title{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-selection-panel__primary-action-row-key{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-site-goals-selection-panel__primary-action-row-value{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-site-goals-selection-panel__primary-action-row-prompt{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile__header{border-bottom-color:var(--adm-border);color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile__header .googlesitekit-info-tooltip{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile-metric{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile-metric .googlesitekit-audience-segmentation-tile-metric__icon{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile-metric .googlesitekit-audience-segmentation-tile-metric__container .googlesitekit-audience-segmentation-tile-metric__value{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile-metric .googlesitekit-audience-segmentation-tile-metric__container .googlesitekit-audience-segmentation-tile-metric__title{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile-metric.googlesitekit-audience-segmentation-tile-metric--cities .googlesitekit-audience-segmentation-tile-metric__content .googlesitekit-audience-segmentation-tile-metric__cities-metric .googlesitekit-audience-segmentation-tile-metric__cities-metric-name{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile-metric.googlesitekit-audience-segmentation-tile-metric--cities .googlesitekit-audience-segmentation-tile-metric__content .googlesitekit-audience-segmentation-tile-metric__cities-metric .googlesitekit-audience-segmentation-tile-metric__cities-metric-value{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile .googlesitekit-audience-segmentation-tile-metric.googlesitekit-audience-segmentation-tile-metric--top-content .googlesitekit-audience-segmentation-tile-metric__content .googlesitekit-audience-segmentation-tile-metric__no-data p{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile-error{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile-error .googlesitekit-audience-segmentation-tile-error__container .googlesitekit-audience-segmentation-tile-error__body .googlesitekit-audience-segmentation-tile-error__title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-tile-error .googlesitekit-audience-segmentation-tile-error__container .googlesitekit-audience-segmentation-tile-error__body .googlesitekit-audience-segmentation-tile-error__actions .googlesitekit-report-error-actions{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-typography.googlesitekit-audience-segmentation-tile-placeholder__title{color:var(--adm-text)}
+  .googlesitekit-plugin p.googlesitekit-audience-segmentation-tile-placeholder__description{color:var(--adm-text-muted)}
+  .googlesitekit-audience-segmentation-info-notice{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-audience-segmentation-error-widget .googlesitekit-report-error-actions .googlesitekit-error-retry-text{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget.googlesitekit-widget-audience-tiles .googlesitekit-widget-audience-tiles__tabs .mdc-tab-scroller .mdc-tab-scroller__scroll-content .mdc-tab .googlesitekit-info-tooltip{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel .googlesitekit-audience-selection-panel__learn-more{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel .googlesitekit-audience-selection-panel__add-group-notice{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel .googlesitekit-audience-selection-panel__add-group-notice .googlesitekit-audience-segmentation-info-notice__dismiss{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel .googlesitekit-audience-selection-panel__audience-creation-notice{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel p.googlesitekit-audience-selection-panel__audience-creation-notice-title{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel .googlesitekit-audience-selection-panel__audience-creation-notice-audience+.googlesitekit-audience-selection-panel__audience-creation-notice-audience{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel .googlesitekit-audience-selection-panel__audience-creation-notice-audience-details h3{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel p.googlesitekit-audience-selection-panel__audience-creation-notice-audience-description{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-audience-selection-panel .googlesitekit-audience-selection-panel__audience-creation-notice-dismiss .googlesitekit-cta-link{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsAudienceSegmentationBackNotice .googlesitekit-notice.googlesitekit-notice--info-circle{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsAudienceSegmentationBackNotice .googlesitekit-notice.googlesitekit-notice--info-circle .googlesitekit-notice__icon{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview__tabs .mdc-tab-bar{background-color:var(--adm-surface-2);border-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview__tabs .mdc-tab-bar .mdc-tab .mdc-tab__content .mdc-tab__text-label{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview__tabs .mdc-tab-bar .mdc-tab:last-child{border-left-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview__panel-card{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview__footer{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-rrm-custom-question-form__actions{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview-pane{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview-pane__publication{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-rrm-cta-preview-pane__survey{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup .googlesitekit-rrm-express-setup__sidebar{background-color:var(--adm-surface-1)}
+  @media(min-width: 961px){
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup .googlesitekit-rrm-express-setup__sidebar{background-color:var(--adm-surface-2)}
+  }
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup .googlesitekit-rrm-express-setup__content{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup .googlesitekit-rrm-express-setup__footer{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup-complete{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup-details__term{color:var(--adm-text-muted)}
+  @media(min-width: 961px){
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup-step-actions--sticky{background-color:var(--adm-surface-1)}
+  }
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup-step__form-controls .mdc-select--outlined .mdc-floating-label, .googlesitekit-plugin .googlesitekit-rrm-express-setup-step__form-controls .mdc-text-field--outlined .mdc-floating-label{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup-step__section--cta-settings .googlesitekit-rrm-express-setup-step__note{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-rrm-express-setup-terms-of-service{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-rrm-survey-question-row__note{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-settings-module--sign-in-with-google .googlesitekit-sign-in-with-google-settings-fields .googlesitekit-settings-module__one-tap p, .googlesitekit-plugin .googlesitekit-settings-module--sign-in-with-google .googlesitekit-sign-in-with-google-settings-fields .googlesitekit-settings-module__show-next-to-comments p{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-settings-module--sign-in-with-google .googlesitekit-sign-in-with-google__preview{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-km-widget-tile .googlesitekit-info-tooltip{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-km-widget-tile .googlesitekit-km-widget-tile__title.googlesitekit-typography{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-km-widget-tile--table .googlesitekit-km-widget-tile__table-plain-text{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-km-widget-tile--error .googlesitekit-cta--error{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-km-widget-tile--error .googlesitekit-cta--error .googlesitekit-cta__header svg{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-km-widget-tile--error .googlesitekit-cta--error .googlesitekit-cta__header_text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-km-widget-tile--error .googlesitekit-cta--error .googlesitekit-cta__title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-km-widget-tile--error .googlesitekit-cta--error .googlesitekit-report-error-actions .googlesitekit-error-retry-text{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--addMetricCTATile .googlesitekit-km-add-metric-cta-tile__icon{background-color:var(--adm-surface-2);color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--addMetricCTATile .googlesitekit-km-add-metric-cta-tile__text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-survey__header-close svg{fill:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-survey__header .mdc-button:not(:disabled):hover, .googlesitekit-plugin .googlesitekit-survey__header .mdc-button:not(:disabled):focus{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-survey__header .googlesitekit-typography.googlesitekit-typography--headline{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-survey{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-survey__choices-labels>*{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-survey__footer p{border-top-color:var(--adm-border);color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-survey__choice .mdc-button:not(:disabled){color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-survey__choice .mdc-button:not(:disabled):hover, .googlesitekit-plugin .googlesitekit-survey__choice .mdc-button:not(:disabled):focus{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-survey__completion .googlesitekit-survey__body{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-feedback-menu__notice{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-feedback-prompt__question{color:var(--adm-text-muted)}
+  .googlesitekit-banner{background-color:var(--adm-surface-1)}
+  .googlesitekit-banner .googlesitekit-banner__footer{border-top-color:var(--adm-border)}
+  .googlesitekit-banner p.googlesitekit-banner__help-text{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-banner-modal__close-button.mdc-button:active::before, .googlesitekit-plugin .googlesitekit-banner-modal__close-button.mdc-button:active::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-banner-modal__close-button.mdc-button:focus::before, .googlesitekit-plugin .googlesitekit-banner-modal__close-button.mdc-button:focus::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--info .googlesitekit-notice__content, .googlesitekit-notice.googlesitekit-notice--info-alt .googlesitekit-notice__content, .googlesitekit-notice.googlesitekit-notice--info-circle .googlesitekit-notice__content{color:var(--adm-text)}
+  .googlesitekit-notice.googlesitekit-notice--info .googlesitekit-notice__cta::before, .googlesitekit-notice.googlesitekit-notice--info .googlesitekit-notice__cta::after, .googlesitekit-notice.googlesitekit-notice--info-alt .googlesitekit-notice__cta::before, .googlesitekit-notice.googlesitekit-notice--info-alt .googlesitekit-notice__cta::after, .googlesitekit-notice.googlesitekit-notice--info-circle .googlesitekit-notice__cta::before, .googlesitekit-notice.googlesitekit-notice--info-circle .googlesitekit-notice__cta::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:not(:disabled){color:var(--adm-text)}
+  .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:hover::before, .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:hover::after, .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:hover::before, .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:hover::after, .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:hover::before, .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:hover::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:hover:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:hover:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:hover:not(:disabled){color:var(--adm-text)}
+  .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:active::before, .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:active::after, .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:focus::before, .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:focus::after, .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:active::before, .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:active::after, .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:focus::before, .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:focus::after, .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:active::before, .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:active::after, .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:focus::before, .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:focus::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:active:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info .mdc-button--tertiary:focus:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:active:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info-alt .mdc-button--tertiary:focus:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:active:not(:disabled), .googlesitekit-notice.googlesitekit-notice--info-circle .mdc-button--tertiary:focus:not(:disabled){color:var(--adm-text)}
+  .googlesitekit-notice.googlesitekit-notice--info{background-color:var(--adm-surface-2)}
+  .googlesitekit-notice.googlesitekit-notice--info .googlesitekit-notice__icon{color:var(--adm-text)}
+  .googlesitekit-notice.googlesitekit-notice--info-alt, .googlesitekit-notice.googlesitekit-notice--info-circle{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--info-alt .googlesitekit-notice__icon, .googlesitekit-notice.googlesitekit-notice--info-circle .googlesitekit-notice__icon{color:var(--adm-text-muted)}
+  .googlesitekit-notice.googlesitekit-notice--info-alt-2 .mdc-button--tertiary:hover::before, .googlesitekit-notice.googlesitekit-notice--info-alt-2 .mdc-button--tertiary:hover::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--info-alt-2 .mdc-button--tertiary:active::before, .googlesitekit-notice.googlesitekit-notice--info-alt-2 .mdc-button--tertiary:active::after, .googlesitekit-notice.googlesitekit-notice--info-alt-2 .mdc-button--tertiary:focus::before, .googlesitekit-notice.googlesitekit-notice--info-alt-2 .mdc-button--tertiary:focus::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--reminder .googlesitekit-notice__cta::before, .googlesitekit-notice.googlesitekit-notice--reminder .googlesitekit-notice__cta::after, .googlesitekit-notice.googlesitekit-notice--warning .googlesitekit-notice__cta::before, .googlesitekit-notice.googlesitekit-notice--warning .googlesitekit-notice__cta::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--error .googlesitekit-notice__cta::before, .googlesitekit-notice.googlesitekit-notice--error .googlesitekit-notice__cta::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-notice.googlesitekit-notice--new .googlesitekit-notice__cta::before, .googlesitekit-notice.googlesitekit-notice--new .googlesitekit-notice__cta::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-overlay-card{background-color:var(--adm-surface-1)}
+  .googlesitekit-overlay-card .googlesitekit-overlay-card__body{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-banner-notification.googlesitekit-banner-notification--error{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-banner-notification.googlesitekit-banner-notification--warning .googlesitekit-notice__action .mdc-button:not(.mdc-button--tertiary)::before, .googlesitekit-plugin .googlesitekit-banner-notification.googlesitekit-banner-notification--warning .googlesitekit-notice__action .mdc-button:not(.mdc-button--tertiary)::after{background-color:var(--adm-surface-1)}
+  .googlesitekit-widget-area--composite .googlesitekit-widget-area-widgets{background-color:var(--adm-surface-1)}
+  .googlesitekit-widget-area-header .googlesitekit-widget-area-header__title{color:var(--adm-text)}
+  .googlesitekit-widget-area-header .googlesitekit-widget-area-header__subtitle{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-widget__header{border-bottom-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-widget__footer{border-top-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__total-visitors-title{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__total-visitors-figure{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__total-visitors-comparison{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__chart-legend-label.googlesitekit-typography{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__breakdown-heading{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__breakdown-column::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__breakdown-column::after{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__breakdown-column-heading{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__breakdown-row-label{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel .googlesitekit-traffic-overview__breakdown-row-percentage{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__summary-heading{color:var(--adm-text)}
+  @media(min-width: 600px){
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__total-visits{border-right-color:var(--adm-border)}
+  }
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__total-visits-figure{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__total-visits-label{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__total-visits-comparison{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__unique-visitors{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__post-tooltip-card{background-color:var(--adm-surface-1)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__post-tooltip-heading.googlesitekit-typography, .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__post-tooltip-more.googlesitekit-typography{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__post-tooltip-date.googlesitekit-typography{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic span.googlesitekit-traffic-overview__post-tooltip-title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__chart-legend-item .googlesitekit-info-tooltip{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factors-header .googlesitekit-typography{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factors-header .googlesitekit-info-tooltip{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-notice.googlesitekit-traffic-overview__availability-notice, .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-notice.googlesitekit-traffic-overview__key-factors-notice{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-notice.googlesitekit-traffic-overview__availability-notice .googlesitekit-notice__icon, .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-notice.googlesitekit-traffic-overview__key-factors-notice .googlesitekit-notice__icon{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor::after{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor-title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor-share{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor-attributes-heading{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor-attribute-title{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor-attribute-value{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor-attribute-change{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor-attribute-share{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__key-factor-spread{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__breakdown-column-gathering-data{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--typical-traffic .googlesitekit-traffic-overview__breakdown-row-bar{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--recent-activity .googlesitekit-traffic-overview__fresh-metrics-group-heading{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--recent-activity .googlesitekit-traffic-overview__fresh-metric{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--recent-activity .googlesitekit-traffic-overview__fresh-metric:not(:last-child){border-right-color:var(--adm-border)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--recent-activity .googlesitekit-traffic-overview__fresh-metrics-empty{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--recent-activity .googlesitekit-traffic-overview__recent-activity-message-title{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__panel--recent-activity .googlesitekit-traffic-overview__recent-activity-message-description{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__latest-post-performance .googlesitekit-traffic-overview__latest-post-performance-heading{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__latest-post-performance .googlesitekit-traffic-overview__latest-post-date{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__latest-post-performance .googlesitekit-traffic-overview__latest-post-tile{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__latest-post-performance .googlesitekit-table-tile__header .googlesitekit-info-tooltip{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__recent-traffic-breakdown .googlesitekit-traffic-overview__recent-traffic-breakdown-heading{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__recent-traffic-breakdown .googlesitekit-traffic-overview__recent-traffic-breakdown-columns .googlesitekit-table-tile::before{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__recent-traffic-breakdown .googlesitekit-traffic-overview__recent-traffic-breakdown-columns .googlesitekit-table-tile::after{background-color:var(--adm-surface-2)}
+  .googlesitekit-plugin .googlesitekit-widget--analyticsTrafficOverview .googlesitekit-traffic-overview__recent-traffic-breakdown .googlesitekit-traffic-overview__recent-traffic-breakdown-columns .googlesitekit-table-tile__secondary-value{color:var(--adm-text)}
+  .googlesitekit-plugin .googlesitekit-analytics-popular-pages-widget__latest-content-table .googlesitekit-analytics-popular-pages-widget__posted-meta{color:var(--adm-text-muted)}
+  .googlesitekit-plugin .googlesitekit-color--surfaces-on-background-variant{color:var(--adm-text-muted)}
+}

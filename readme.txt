@@ -4,7 +4,7 @@ Tags: dark mode, admin, dashboard, ui, accessibility
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.7.1
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ Features:
 * Token-based design system for backgrounds, text, borders, buttons and states
 * Auto Dark Mode: automatically darkens bright plugin backgrounds not covered by the stylesheet
 * Preset Themes: Modern (WP 7.0, default) and Classic (WP 6.x) color palettes
-* Plugins: optional dark styles for Yoast SEO, Wordfence, UpdraftPlus, WP-Optimize, Contact Form 7, Complianz, Newsletter, Duplicator, Spectra, WPBakery Page Builder, Elementor, Polylang, Fluent Forms, JetEngine, WP Rocket, and WordPress AI & Connectors
+* Plugins: optional dark styles for Yoast SEO, Wordfence, UpdraftPlus, WP-Optimize, Contact Form 7, Complianz, Newsletter, Duplicator, Spectra, WPBakery Page Builder, Elementor, Polylang, Fluent Forms, JetEngine, WP Rocket, Site Kit by Google, and WordPress AI & Connectors
 * Per-user Dark Mode access control (Include / Exclude) with empty-state UI when no non-admin users exist
 * Excluded Pages: specify admin pages where dark mode should not be applied
 * Dark Block Editor (optional, WordPress 7.1+): dark post/page block editor interface; the editing canvas turns dark when "Use theme styles" is turned off, or always with "Darken Theme Design in the Editor"
@@ -88,6 +88,14 @@ Yes, enable "Dark Login Page" under Settings > DarkAdmin. It applies to everyone
 25. Settings Page - Excluded Plugins
 
 == Changelog ==
+= 0.8.0 =
+* Added: Dark styles for Site Kit by Google: dashboard, settings, features ("Add Features"), setup and splash screens; loaded only on Site Kit screens
+* Fixed: Wordfence option titles, descriptions, switches, select values and checkboxes were dark on dark (for example Firewall > Brute Force Protection)
+* Fixed: Wordfence scan stage bar, scan results, Wordfence Care row, activity log, Security News widget and the Login Security pages (tabs, buttons, links, notices) were light or hard to read
+* Fixed: The WordPress AI plugin 1.6 screens Workspace, Tools > Abilities Explorer and Tools > MCP Access were light; the flask icon in the AI page headers was black on the dark header
+* Fixed: WordPress 7.2 admin menu icons (inline SVG) follow the "Text on Primary" color again when hovered, open or current; the icon of a selected menu parent is no longer dimmed
+* Changed: Tested up to WordPress 7.2
+
 = 0.7.1 =
 * Fixed: The active preset tile is a disabled status indicator and no longer reloads the preset defaults, which reset every custom color and layout value without a confirmation
 * Fixed: The palette export writes the effective color for a cleared picker, so an exported palette can be imported again; an imported palette also becomes the picker default for the "Default" button

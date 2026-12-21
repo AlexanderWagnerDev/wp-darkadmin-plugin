@@ -4,7 +4,7 @@ Tags: dark mode, admin, dashboard, ui, accessibility
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.7.1
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ Funktionen:
 * Token-basiertes Design-System für Hintergründe, Texte, Rahmen, Buttons und Statusfarben
 * Auto Dark Mode: Verdunkelt automatisch helle Plugin-Hintergründe, die vom Stylesheet nicht abgedeckt werden
 * Preset-Themes: Modern (WP 7.0, Standard) und Classic (WP 6.x) Farbpaletten
-* Plugins: optionale Dark-Mode-Stile für Yoast SEO, Wordfence, UpdraftPlus, WP-Optimize, Contact Form 7, Complianz, Newsletter, Duplicator, Spectra, WPBakery Page Builder, Elementor, Polylang, Fluent Forms, JetEngine, WP Rocket und WordPress AI & Connectors
+* Plugins: optionale Dark-Mode-Stile für Yoast SEO, Wordfence, UpdraftPlus, WP-Optimize, Contact Form 7, Complianz, Newsletter, Duplicator, Spectra, WPBakery Page Builder, Elementor, Polylang, Fluent Forms, JetEngine, WP Rocket, Site Kit by Google und WordPress AI & Connectors
 * Benutzerspezifische Dark-Mode-Zugriffskontrolle (Einschließen / Ausschließen) mit Empty-State-UI wenn keine Nicht-Admin-Benutzer vorhanden sind
 * Ausgeschlossene Seiten: Admin-Seiten angeben, auf denen Dark Mode nicht angewendet werden soll
 * Dunkler Block-Editor (optional, WordPress 7.1+): dunkle Oberfläche im Block-Editor für Beiträge und Seiten; der Bearbeitungsbereich wird dunkel, wenn „Theme-Stile verwenden“ deaktiviert ist, oder immer mit „Theme-Design im Editor abdunkeln“
@@ -88,6 +88,14 @@ Ja, mit „Dunkle Login-Seite“ unter Einstellungen -> DarkAdmin. Das gilt für
 25. Einstellungsseite - Ausgeschlossene Plugins
 
 == Changelog ==
+= 0.8.0 =
+* Neu: Dark-Mode-Stile für Site Kit by Google: Dashboard, Einstellungen, Funktionen („Add Features“), Einrichtung und Startseite; werden nur auf Site-Kit-Seiten geladen
+* Fix: Wordfence-Optionstitel, Beschreibungen, Schalter, Auswahlwerte und Checkboxen waren dunkel auf dunkel (zum Beispiel Firewall > Brute-Force-Schutz)
+* Fix: Wordfence-Scan-Fortschrittsleiste, Scan-Ergebnisse, Wordfence-Care-Zeile, Aktivitätsprotokoll, Security-News-Widget und die Login-Security-Seiten (Tabs, Buttons, Links, Hinweise) waren hell oder schwer lesbar
+* Fix: Die Seiten des WordPress-AI-Plugins 1.6 Workspace, Werkzeuge > Abilities Explorer und Werkzeuge > MCP Access waren hell; das Kolben-Icon in den AI-Seitenköpfen war schwarz auf dunklem Kopf
+* Fix: Die Admin-Menü-Icons von WordPress 7.2 (Inline-SVG) folgen beim Hovern, Öffnen und als aktueller Eintrag wieder der Farbe „Text auf Primär“; das Icon eines ausgewählten Menü-Elternpunkts wird nicht mehr abgedunkelt
+* Geändert: Getestet bis WordPress 7.2
+
 = 0.7.1 =
 * Fix: Die aktive Preset-Kachel ist eine deaktivierte Statusanzeige und lädt die Preset-Standardwerte nicht mehr neu, wodurch alle eigenen Farb- und Layoutwerte ohne Nachfrage zurückgesetzt wurden
 * Fix: Der Paletten-Export schreibt für einen geleerten Farbwähler die wirksame Farbe, sodass eine exportierte Palette wieder importiert werden kann; eine importierte Palette wird außerdem zum Standard des Farbwählers für den „Standard“-Button
