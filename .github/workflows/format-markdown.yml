@@ -25,15 +25,12 @@ jobs:
         with:
           node-version: "26"
 
-      - name: Install Prettier & Markdown plugins
-        run: |
-          npm install --no-save --ignore-scripts --no-audit --no-fund \
-            prettier@3.10.1 \
-            @prettier/plugin-xml@3.4.2
+      - name: Install pinned Prettier
+        run: npm ci --prefix .github/markdown-tools --ignore-scripts --no-audit --no-fund
 
       - name: Run Prettier on all Markdown files
         run: |
-          npx prettier \
+          .github/markdown-tools/node_modules/.bin/prettier \
             --write \
             --parser markdown \
             --prose-wrap always \
@@ -44,30 +41,27 @@ jobs:
             "!node_modules/**" \
             "!vendor/**"
 
-      - name: Install markdownlint-cli2
-        run: npm install --no-save --ignore-scripts --no-audit --no-fund markdownlint-cli2@0.24.1
+      - name: Install rumdl
+        uses: rvben/rumdl@ec57b427c50a43b08ecc898a5e269c0cbb991acf # v0.4.5
+        with:
+          version: "0.4.5" # renovate: rumdl
+          install-only: "true"
 
-      - name: Create markdownlint config
+      - name: Run rumdl and auto-fix
         run: |
-          cat > .markdownlint.json << 'EOF'
-          {
-            "default": true,
-            "MD013": { "line_length": 120, "tables": false, "code_blocks": false },
-            "MD033": false,
-            "MD041": false,
-            "MD024": { "siblings_only": true }
-          }
-          EOF
-
-      - name: Run markdownlint and auto-fix
-        run: |
-          npx markdownlint-cli2 --fix "**/*.md" "#node_modules" "#vendor" || true
+          status=0
+          rumdl check --fix --deny-config-warnings --config .rumdl.toml . || status=$?
+          if [ "$status" -eq 1 ]; then
+            echo "::notice::Some Markdown lint findings require manual fixes."
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
 
       - name: Commit formatted files
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add $(git ls-files --modified --others --exclude-standard '*.md')
+          git ls-files -z --modified --others --exclude-standard '*.md' | git update-index --add --remove -z --stdin
           if git diff --cached --quiet; then
             echo "No changes to commit – skipping."
           else
