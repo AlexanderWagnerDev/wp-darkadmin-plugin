@@ -548,14 +548,14 @@ customization and Auto Dark Mode support.
 
 ---
 
-# DarkAdmin - Dark Mode für das Adminpanel
+## DarkAdmin - Dark Mode für das Adminpanel
 
 Ein einfaches, schlankes Dark-Mode-Plugin für das WordPress Admin-Dashboard mit vollständiger
 Farbanpassung und Auto-Dark-Mode-Unterstützung.
 
 ---
 
-## Funktionen
+### Funktionen
 
 - Ein-Klick aktivieren/deaktivieren
 - Leichtgewichtiges CSS-basiertes Admin-Theme
@@ -581,7 +581,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 
 ---
 
-## Installation
+### Installation
 
 1. Lade den Plugin-Ordner nach `/wp-content/plugins/darkadmin-dark-mode-for-adminpanel/` hoch
 2. Aktiviere das Plugin in WordPress unter **Plugins**
@@ -589,16 +589,16 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 
 ---
 
-## Changelog
+### Changelog
 
-## 0.8.0
+### 0.8.0
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - Dark-Mode-Stile für Site Kit by Google: Dashboard, Einstellungen, Funktionen („Add Features“),
   Einrichtung und Startseite; werden nur auf Site-Kit-Seiten geladen
 
-### Behoben
+#### Behoben
 
 - Wordfence-Optionstitel, Beschreibungen, Schalter, Auswahlwerte und Checkboxen waren dunkel auf
   dunkel (zum Beispiel Firewall > Brute-Force-Schutz)
@@ -611,13 +611,13 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
   Eintrag wieder der Farbe „Text auf Primär“; das Icon eines ausgewählten Menü-Elternpunkts wird
   nicht mehr abgedunkelt
 
-### Geändert
+#### Geändert
 
 - Getestet bis WordPress 7.2
 
-## 0.7.1
+### 0.7.1
 
-### Behoben
+#### Behoben
 
 - Die aktive Preset-Kachel ist eine deaktivierte Statusanzeige und lädt die Preset-Standardwerte
   nicht mehr neu, wodurch alle eigenen Farb- und Layoutwerte ohne Nachfrage zurückgesetzt wurden
@@ -637,15 +637,15 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Der Menü- und Seitentitel von DarkAdmin wird maskiert, sodass eine Übersetzung mit Markup kein
   HTML ins Admin-Menü einschleusen kann
 
-### Wartung
+#### Wartung
 
 - Der Einstellungen-Link auf der Plugin-Seite maskiert seine übersetzte Beschriftung
 - Der Markdown-Workflow legt seine npm-Werkzeuge auf exakte Versionen fest und installiert sie mit
   `--ignore-scripts`; der Sprach-Workflow prüft jede erzeugte Katalogdatei
 
-## 0.7.0
+### 0.7.0
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - Dark-Mode-Stile für **WPBakery Page Builder**: Backend-Editor, Panels „Element hinzufügen“,
   „Element bearbeiten“, Vorlagen, Seiteneinstellungen und eigenes CSS & JS, Toolbar des
@@ -661,7 +661,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Dark-Mode-Stile für die **JetEngine**-Seiten und das Crocoblock-Dashboard
 - Dark-Mode-Stile für **Einstellungen > WP Rocket**
 
-### Behoben
+#### Behoben
 
 - Die Feldbeschriftungen beim Hinzufügen von Kategorien und Schlagwörtern waren unlesbar, und nicht
   angehakte Checkboxen und Radiobuttons blieben weiß
@@ -670,14 +670,14 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Die Erkennung von Plugin-Seiten ordnet Seiten nicht mehr dem falschen Plugin zu, wenn Plugins
   Ordner teilen oder verschachteln
 
-### Entwickler
+#### Entwickler
 
 - Neuer Filter `darkadmin_plugin_is_installed`, um die Plugin-Erkennung für die Plugin-Stile zu
   überschreiben
 
-## 0.6.0
+### 0.6.0
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - Einstellung **Dunkler Website-Editor** (standardmäßig aus): dunkle Oberfläche im Website-Editor
   (Navigation, Listen für Seiten, Templates und Vorlagen, Stile-Panel, Editor-Oberfläche). Die
@@ -688,7 +688,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
   Admin-Seiten ausgewählter Plugins abschalten, auch für versteckte Seiten und Unterseiten von
   Add-ons im Menü des Plugins
 
-### Behoben
+#### Behoben
 
 - Die gewählte Farbe des WordPress-Farbwählers scheint nicht mehr um die Beschriftung „Farbe
   auswählen“ durch und bleibt beim Hover im Farbfeld
@@ -703,16 +703,16 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Das Textfeld für eigenes CSS und die Liste der ausgeschlossenen Plugins sind für Screenreader
   beschriftet
 
-### Wartung
+#### Wartung
 
 - GitHub Actions auf Commit-SHAs festgelegt
 - Neuer Workflow, um WordPress.org-Assets ohne Release zu aktualisieren
 - Alle Screenshots unter WordPress 7.1 neu aufgenommen, dazu neue Screenshots von Website-Editor,
   Login-Seite und den ausgeschlossenen Plugins
 
-## 0.5.0
+### 0.5.0
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - Einstellung **Dunkler Block-Editor** (standardmäßig aus): dunkle Oberfläche im Block-Editor für
   Beiträge und Seiten (Kopfleiste, Seitenleisten, Block-Auswahl, Listenansicht, Block-Toolbar,
@@ -723,12 +723,12 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
   auch bei aktivierten „Theme-Stilen verwenden“ dunkel
 - Filter `darkadmin_block_editor_supported`, um die WordPress-Versionsprüfung zu überschreiben
 
-### Geändert
+#### Geändert
 
 - Ungenutzte Gutenberg-Regeln aus den Haupt-Stylesheets entfernt, durch die der Block-Editor das
   komplette Admin-Stylesheet in den Bearbeitungsbereich kopiert hat
 
-### Behoben
+#### Behoben
 
 - Die Berechtigung für eigenes CSS wird bei jedem Speichern über `options.php` geprüft
 - Plugin-Stil-Einstellungen behalten ihr aktuelles Format, wenn eine alte Migration erneut läuft
@@ -736,26 +736,26 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Die Schalter auf der Einstellungsseite haben einen zugänglichen Text für Screenreader
 - Der Breadcrumb-Link im Block-Editor ist im Dark Mode lesbar
 
-### Wartung
+#### Wartung
 
 - Der Workflow „Plugin Check Trunk“ übergibt `wp-version: trunk` und doppelt den stabilen
   Plugin-Check nicht mehr
 
-## 0.4.1
+### 0.4.1
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - Dark Mode für Design > Schriftarten (`font-library.php`, WordPress 7.0+): Bibliothek, Hochladen,
   Google-Fonts-Installation, Schrift-Karten, Fußleiste und lesbare Schriftvorschauen
 - `darkadmin-wpds.css` mit gemeinsamen Dark-Stilen für WordPress-Design-System-Seiten (Schriftarten,
   Konnektoren, AI-Plugin-Seiten), lädt automatisch
 
-### Geändert
+#### Geändert
 
 - Eigenes CSS können nur noch Benutzer bearbeiten, die Einstellungen > DarkAdmin öffnen dürfen und
   die Berechtigung `edit_css` haben; andere Speichervorgänge behalten das gespeicherte CSS
 
-### Behoben
+#### Behoben
 
 - Einstellungen > Konnektoren und Einstellungen > AI waren unter WordPress 7.1 hell
 - Seiten Über, Danksagungen, Freiheiten, Datenschutz und Mitmachen, gestreifte Listenzeilen und der
@@ -766,47 +766,47 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
   Einträge in der Benutzerliste und Farbwähler-Standardwerte nach Preset-Wechsel
 - Deinstallation entfernt auch die Hinweis-Transients und auf Multisite die Optionen jeder Site
 
-### Wartung
+#### Wartung
 
 - `Tested up to` steht nur noch in `readme.txt`; das Release-ZIP schließt `build/` und
   `release-notes.md` aus
 
-## 0.4.0
+### 0.4.0
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - Dark-Mode-Stile für Complianz, Newsletter, Duplicator und Spectra unter Einstellungen >
   DarkAdmin > Plugins; werden automatisch aktiv, wenn das Plugin läuft
 - 14 neue Screenshots (Presets, Plugins, Beiträge, Kommentare, Benutzer, Complianz, WooCommerce,
   Yoast SEO, Newsletter, Duplicator)
 
-### Behoben
+#### Behoben
 
 - Yoast SEO: heller Suchbutton, aktiver Menüpunkt und Promo-Karte in der modernen Admin-Oberfläche
 
-### Kompatibilität
+#### Kompatibilität
 
 - Für WordPress 7.1 aktualisiert; Dark-Mode-Stile für aktuelle WordPress-Komponenten wie Modals,
   Popovers, Cards, Notices, Menüs, Eingabefelder und native Dialoge ergänzt.
 - Dark Mode deckt jetzt auch den Classic Editor auf `post.php` und `post-new.php` ab;
   Block-Editor-Instanzen und der Site Editor bleiben bewusst ausgeschlossen.
 
-### Wartung
+#### Wartung
 
 - Composer-PHP-Anforderung an das bereits bestehende Plugin-Minimum PHP 8.0 angeglichen.
 - PHPUnit-CI-Matrix läuft jetzt auf PHP 8.0 bis 8.5 (PHP 7.4 entfernt).
 - Übersetzungsdateien für die neuen Plugin-Stil-Beschreibungen aktualisiert.
 
-## 0.3.2
+### 0.3.2
 
-### Behoben
+#### Behoben
 
 - WordPress AI & Connectors: Seitenkopf (admin-ui Page) im Dark Mode lesbar; Styles laden nach
   `wp-components`
 
-## 0.3.1
+### 0.3.1
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - Dark-Mode-Stile für **WordPress AI & Connectors**: Konnektoren, AI-Einstellungen,
   Connector-Freigaben und Request-Logs
@@ -814,20 +814,20 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
   aktivem Dark Mode
 - Plugin-Registry-Eintrag **WordPress AI & Connectors** unter Einstellungen > DarkAdmin > Plugins
 
-### Geändert
+#### Geändert
 
 - Übersetzungsdateien für 0.3.1-Strings aktualisiert
 
-## 0.3.0
+### 0.3.0
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - **Plugins**-Einstellungsbereich: dedizierte Dark-Mode-Stile pro Drittanbieter-Plugin
 - Plugin-spezifische Stylesheets in `assets/css/plugins/` für Yoast SEO, Wordfence, UpdraftPlus,
   WP-Optimize und Contact Form 7
 - Plugin-Registry (`includes/plugins.php`) und `darkadmin_plugins`-Option
 
-### Geändert
+#### Geändert
 
 - Modern-Preset ist jetzt Standard für Neuinstallationen (WP-7.0-Design)
 - „Default“-Preset in „Classic“ umbenannt (WP-6.x-Dark-Theme)
@@ -841,7 +841,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Übersetzungsdateien für alle 0.3.0-Strings aktualisiert
 - Getestet bis WordPress 7.0
 
-### Behoben
+#### Behoben
 
 - Dark-Mode- und Auto-Dark-Mode-Toggles lassen sich zuverlässig deaktivieren
 - Live-Farbvorschau nutzt korrekte CSS-Variablennamen
@@ -849,18 +849,18 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Classic-Preset: Sidebar-Farbwähler wirken nun über `--adm-sidebar-*`-Tokens
 - Modern-Preset: fehlende Thickbox-Modal- und Plugin-Install-Tab-Stile ergänzt
 
-## 0.2.1
+### 0.2.1
 
-### Geändert
+#### Geändert
 
 - Mindestanforderung für WordPress-Version von 6.7 auf 6.3 gesenkt
 
-### Hinzugefügt
+#### Hinzugefügt
 
 - Dark-Mode-Stile für Thickbox-Modal (Plugin-Details-Dialog): Hintergrund, Text, Links, Buttons und
   Schließen-Button vollständig über `--adm-*`-Variablen gestylt
 
-### Behoben
+#### Behoben
 
 - Theme-Overlay-Header-Navigationsbuttons (`.theme-overlay .theme-header .left` / `.right` /
   `.close`) korrigiert: Hintergrund, Farbe und `border: none` mit `--adm-*`-Variablen in beiden
@@ -868,7 +868,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Styling des `#contextual-help-back`-Buttons korrigiert: Hintergrund, Rahmen und Farbe verwenden
   nun `--adm-*`-Tokens in beiden CSS-Presets
 
-### 0.2.0
+#### 0.2.0
 
 - Mindest-WordPress-Version auf 6.7 angehoben
 - Mindest-PHP-Version auf 8.0 angehoben (bereits erforderlich durch Verwendung von
@@ -920,7 +920,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Fix: Escaptes HTML-Entity-Häkchen durch direktes UTF-8-Zeichen im Preset-Button
   (`settings-page.php`) ersetzt
 
-### 0.1.2
+#### 0.1.2
 
 - Neue Sidebar-Farbgruppe hinzugefügt mit drei neuen Tokens: Sidebar-Hintergrund
   (`--adm-sidebar-bg`), Sidebar aktives Element (`--adm-sidebar-active`) und Sidebar-Text
@@ -943,12 +943,12 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
   msgids ergänzt
 - `darkadmin-dark.css` und `darkadmin-wp-modern.css` aktualisiert
 
-### 0.1.1
+#### 0.1.1
 
 - Behoben: `uninstall.php` korrigiert -- alle Optionsnamen vom falschen `adm_`-Prefix auf den
   korrekten `darkadmin_`-Prefix geändert
 
-### 0.1.0
+#### 0.1.0
 
 - Unterstützung für ausgeschlossene Seiten in den Einstellungen hinzugefügt
 - Benutzerzugriffskontrolle hinzugefügt (Benutzer ein-/ausschließen)
@@ -962,7 +962,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - `.l10n.php` Sprach-Cache-Dateien hinzugefügt
 - Hexadezimalvalidierung für JSON-Palettenimporte hinzugefügt
 
-### 0.0.10
+#### 0.0.10
 
 - Themes-Bereich erweitert mit Dark-Styling für Theme-Browser und Theme-Editor-Elemente
 - `.cm-error`-Hintergrund-Deckkraft von `.15` auf `.05` reduziert
@@ -972,7 +972,7 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Benutzerzugriff: Einfachen Text-Fallback durch gestalteten Empty-State-Block ersetzt
 - i18n: fehlenden String in allen Sprachdateien ergänzt
 
-### 0.0.9
+#### 0.0.9
 
 - Preset-Themes hinzugefügt (Default und Modern)
 - Benutzerspezifischer Dark Mode mit User-Access-Karte
@@ -982,50 +982,50 @@ Farbanpassung und Auto-Dark-Mode-Unterstützung.
 - Plugin in modulare Includes aufgeteilt
 - Farb-Tokens von 23 auf 34 erweitert
 
-### 0.0.8
+#### 0.0.8
 
 - Unsichtbaren Text in `.widefat`-Tabellen behoben
 
-### 0.0.7
+#### 0.0.7
 
 - Version in den `darkadmin-dark.css` Header-Kommentar eingefügt
 
-### 0.0.6
+#### 0.0.6
 
 - Text Domain auf `darkadmin-dark-mode-for-adminpanel` aktualisiert
 - Alle Sprachdateien aktualisiert
 
-### 0.0.5
+#### 0.0.5
 
 - Plugin von "WP Admin Dark Mode" zu "DarkAdmin - Dark Mode for Adminpanel" umbenannt
 - Hauptdateien, CSS-Dateien, Text-Domain und Menü-Slug umbenannt
 
-### 0.0.4
+#### 0.0.4
 
 - Auto Dark Mode mit WCAG-Luminanzberechnungen hinzugefügt
 - Auto Dark Mode verwendet `MutationObserver` für AJAX-geladene Inhalte
 - Farbfeld-Anzeige des Color Pickers korrigiert
 
-### 0.0.3
+#### 0.0.3
 
 - Komplettes CSS-Refactoring mit token-basiertem Design-System
 - Neue anpassbare Farbvariablen hinzugefügt
 - Anzahl der Farb-Tokens von 9 auf 13 erhöht
 
-### 0.0.2
+#### 0.0.2
 
 - Einstellungsseite komplett neu gestaltet mit Card-Layout
 - Individuelle Farbanpassung über den WordPress Color Picker
 - Custom-CSS-Editor hinzugefügt
 - Alle Dark-Mode-Farben basieren nun auf CSS-Custom-Properties
 
-### 0.0.1
+#### 0.0.1
 
 - Erste Development-Version.
 
 ---
 
-## Lizenz
+### Lizenz
 
 [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
 
