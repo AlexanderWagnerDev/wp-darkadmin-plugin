@@ -37,20 +37,38 @@ class DarkAdminWorkflowTest extends WP_UnitTestCase {
 
     public function test_markdown_workflow_pins_npm_packages_and_skips_install_scripts(): void {
         $yaml = $this->workflow( 'format-markdown.yml' );
+        $tools = dirname( __DIR__ ) . '/.github/markdown-tools/';
+        $manifest = json_decode( (string) file_get_contents( $tools . 'package.json' ), true, 512, JSON_THROW_ON_ERROR );
+        $lock = json_decode( (string) file_get_contents( $tools . 'package-lock.json' ), true, 512, JSON_THROW_ON_ERROR );
 
-        $this->assertStringContainsString( '--ignore-scripts', $yaml, 'Install scripts must not run in a write-scoped job.' );
+        $this->assertStringContainsString( 'npm ci --prefix .github/markdown-tools --ignore-scripts', $yaml, 'Install only locked packages without lifecycle scripts.' );
 
-        // Floating ranges resolve to whatever the registry publishes next; the
-        // job pushes to main, so every tool must be pinned to an exact version.
-        foreach ( [ 'prettier@', '@prettier/plugin-xml@', 'markdownlint-cli2@' ] as $package ) {
-            $this->assertMatchesRegularExpression(
-                '/' . preg_quote( $package, '/' ) . '\d+\.\d+\.\d+/',
-                $yaml,
-                $package . ' must be pinned to an exact version.'
+        // Prettier is pinned in the manifest and lockfile, not in the workflow.
+        $prettier = $manifest['devDependencies']['prettier'];
+        $this->assertMatchesRegularExpression( '/^\d+\.\d+\.\d+$/D', $prettier );
+        $this->assertSame( $prettier, $lock['packages']['']['devDependencies']['prettier'] );
+        $this->assertSame( $prettier, $lock['packages']['node_modules/prettier']['version'] );
+
+        // rumdl is installed without npm, using an exact version and action SHA.
+        $this->assertMatchesRegularExpression( '/uses: rvben\/rumdl@[a-f0-9]{40}\b/', $yaml );
+        $this->assertMatchesRegularExpression( '/version: "\d+\.\d+\.\d+"/', $yaml );
+        $this->assertStringContainsString( 'rumdl check --fix', $yaml );
+        $this->assertStringNotContainsString( 'markdownlint-cli2', $yaml );
+    }
+
+    public function test_markdown_workflow_skips_tools_without_tracked_markdown(): void {
+        $yaml = $this->workflow( 'format-markdown.yml' );
+
+        $this->assertStringContainsString( 'id: markdown-files', $yaml );
+        $this->assertStringContainsString( "git ls-files -- ':(glob)**/*.md'", $yaml );
+        $this->assertStringContainsString( 'echo "found=false"', $yaml );
+        $this->assertStringContainsString( 'echo "found=true"', $yaml );
+
+        foreach ( [ 'Set up Node.js', 'Install pinned Prettier', 'Run Prettier on all Markdown files', 'Install rumdl', 'Run rumdl and auto-fix', 'Commit formatted files' ] as $step ) {
+            $this->assertStringContainsString(
+                "- name: " . $step . "\n        if: steps.markdown-files.outputs.found == 'true'",
+                $yaml
             );
         }
-
-        $this->assertDoesNotMatchRegularExpression( '/prettier@3\s/', $yaml );
-        $this->assertDoesNotMatchRegularExpression( '/npm install[^\n]*markdownlint-cli2(\s|$)/', $yaml );
     }
 }
