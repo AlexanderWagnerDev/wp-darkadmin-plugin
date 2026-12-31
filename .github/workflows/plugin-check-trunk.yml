@@ -18,6 +18,8 @@ jobs:
         mkdir ../plugin-clean
         rsync -av --exclude='.git' \
                   --exclude='.github' \
+                  --exclude='.gitignore' \
+                  --exclude='.rumdl.toml' \
                   --exclude='tests' \
                   --exclude='vendor' \
                   --exclude='composer.json' \

@@ -2,6 +2,7 @@
 .git
 .github
 .gitignore
+.rumdl.toml
 .distignore
 
 # Documentation (GitHub-only)

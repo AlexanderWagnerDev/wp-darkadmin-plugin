@@ -49,6 +49,8 @@ jobs:
             -not -name 'composer.lock' \
             -not -name 'phpunit.xml' \
             -not -name '.distignore' \
+            -not -name '.gitignore' \
+            -not -name '.rumdl.toml' \
             -type f \
           | sed 's|^\./||' \
           | zip "$ZIP_PATH" -@
