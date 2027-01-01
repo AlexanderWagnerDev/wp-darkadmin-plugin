@@ -1,4 +1,4 @@
-# Copyright (C) 2026 AlexanderWagnerDev
+# Copyright (C) 2027 AlexanderWagnerDev
 # This file is distributed under the GPLv2+.
 msgid ""
 msgstr ""
